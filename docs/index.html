@@ -2532,7 +2532,7 @@ function petMouth(){
 
 function petHatDraw(){
   if (petHat==="none") return;
-  var hk=petClamp(petM.headW/(PET_R*.6),.7,1.25);
+  var hk=petClamp(petM.headW/(PET_R*.6),.88,1.3);
   petCtx.save(); petCtx.translate(0,petM.topY+4); petCtx.scale(hk,hk);
   if (petHat==="top"){ petCtx.fillStyle="#1b1e24"; petCtx.beginPath(); petCtx.ellipse(0,0,PET_R*.72,PET_R*.16,0,0,petTAU); petCtx.fill();
     petCtx.fillStyle="#2a2e35"; petRect(-PET_R*.4,-PET_R*.7,PET_R*.8,PET_R*.7,PET_R*.11); petCtx.fill();
@@ -2990,12 +2990,17 @@ function petRender(){
   if (petFlipT>0){ var ft=1-petFlipT/.75; flipRot=petFlipDir*petEaseOut(ft)*petTAU; }
   petCtx.rotate(petRot+petLean+flipRot);
   petCtx.scale(sc*petSx, sc*petSy);
-  petAccBehind();
   petCtx.globalAlpha = (0.15+0.85*introK)*dimK;
+  petAccBehind();
   var lg=petCtx.createRadialGradient(-PET_R*.35,-PET_R*.4,PET_R*.08,0,0,petM.ext*1.2);
   lg.addColorStop(0,petPal.light); lg.addColorStop(.45,petPal.mid); lg.addColorStop(1,petPal.dark);
   petShapePath(); petCtx.fillStyle=lg; petCtx.fill();
   petDrawFurEdge();
+  /* Hats and the balloon sit in front of the body but behind the visor, so
+     they rest on the head and can never cover the face. Headphones stay in
+     front of the ears. */
+  if (petHat!=="phones") petHatDraw();
+  if (petAcc==="balloon") petAccDraw();
   petCtx.save(); petShapePath(); petCtx.clip();
   petDrawTexture();
   var band=petCtx.createLinearGradient(0,petM.topY*.8,0,-PET_R*.1);
@@ -3014,7 +3019,9 @@ function petRender(){
   sp.addColorStop(0,"rgba(255,255,255,.5)"); sp.addColorStop(1,"rgba(255,255,255,0)");
   petCtx.fillStyle=sp; petCtx.beginPath(); petCtx.ellipse(-PET_R*.3,-PET_R*.48,PET_R*.38,PET_R*.24,0,0,petTAU); petCtx.fill();
   petCtx.restore();
-  petGlassDraw(); petHatDraw(); petAccDraw();
+  petGlassDraw();
+  if (petHat==="phones") petHatDraw();
+  if (petAcc!=="balloon") petAccDraw();
   petCtx.restore();
   if (petRing && petMode!=="hide") petRingHalf(true);
   for (i=0;i<petParts.length;i++) if(petParts[i].z && petMode!=="hide") petParticle(petParts[i]);
