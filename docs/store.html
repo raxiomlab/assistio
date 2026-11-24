@@ -67,18 +67,35 @@
   [hidden]{display:none !important}
 
   /* backdrop */
-  .bgAurora{position:fixed;inset:-25%;z-index:-3;pointer-events:none;filter:blur(74px);opacity:.55}
+  .bgAurora{position:fixed;inset:-25%;z-index:-4;pointer-events:none;filter:blur(74px);opacity:.55}
   .bgAurora i{position:absolute;border-radius:50%;mix-blend-mode:screen}
-  .bgAurora i:nth-child(1){width:48vw;height:48vw;left:-8%;top:-16%;background:radial-gradient(circle,rgba(56,189,248,.5),transparent 62%)}
-  .bgAurora i:nth-child(2){width:44vw;height:44vw;right:-10%;top:2%;background:radial-gradient(circle,rgba(139,92,246,.44),transparent 62%)}
-  .bgAurora i:nth-child(3){width:42vw;height:42vw;left:26%;bottom:-24%;background:radial-gradient(circle,rgba(16,185,129,.24),transparent 64%)}
+  .bgAurora i:nth-child(1){width:48vw;height:48vw;left:-8%;top:-16%;background:radial-gradient(circle,rgba(56,189,248,.5),transparent 62%);animation:bgDrift1 28s var(--ease) infinite alternate}
+  .bgAurora i:nth-child(2){width:44vw;height:44vw;right:-10%;top:2%;background:radial-gradient(circle,rgba(139,92,246,.44),transparent 62%);animation:bgDrift2 34s var(--ease) infinite alternate}
+  .bgAurora i:nth-child(3){width:42vw;height:42vw;left:26%;bottom:-24%;background:radial-gradient(circle,rgba(16,185,129,.24),transparent 64%);animation:bgDrift3 40s var(--ease) infinite alternate}
+  @keyframes bgDrift1{to{transform:translate3d(7vw,5vh,0) scale(1.14)}}
+  @keyframes bgDrift2{to{transform:translate3d(-6vw,8vh,0) scale(1.1)}}
+  @keyframes bgDrift3{to{transform:translate3d(4vw,-7vh,0) scale(1.16)}}
+  .bgBeam{position:fixed;top:-34vh;left:50%;width:130vw;height:78vh;z-index:-3;pointer-events:none;opacity:.5;
+    transform:translateX(-50%) rotate(-4deg);filter:blur(46px);
+    background:conic-gradient(from 190deg at 50% 50%,transparent 0deg,rgba(125,211,252,.16) 70deg,transparent 150deg,rgba(167,139,250,.14) 220deg,transparent 300deg);
+    animation:bgBeam 20s ease-in-out infinite alternate}
+  @keyframes bgBeam{to{transform:translateX(-50%) rotate(5deg) scale(1.08)}}
   .bgGrid{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.45;
     background-image:linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);
     background-size:62px 62px;
     mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 80%);
     -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 80%)}
+  .bgDots{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.32;
+    background-image:radial-gradient(rgba(226,238,255,.16) 1px,transparent 1px);background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 75% 60% at 60% 10%,#000,transparent 72%);
+    -webkit-mask-image:radial-gradient(ellipse 75% 60% at 60% 10%,#000,transparent 72%)}
+  .bgSpot{position:fixed;left:0;top:0;width:640px;height:640px;z-index:-2;pointer-events:none;border-radius:50%;
+    background:radial-gradient(circle,rgba(125,211,252,.12),rgba(167,139,250,.05) 45%,transparent 68%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
+  body.pointer .bgSpot{opacity:1}
   .bgNoise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .bgVignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 24%,transparent 38%,rgba(2,4,10,.5) 100%)}
 
   /* header */
   .siteHead{position:fixed;top:0;left:0;right:0;z-index:70;height:var(--header);display:flex;align-items:center;
@@ -90,27 +107,54 @@
     box-shadow:0 10px 24px -10px rgba(125,211,252,.95)}
   .storeTag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--a1);
     border:1px solid rgba(125,211,252,.25);background:rgba(125,211,252,.07);padding:3px 8px;border-radius:999px}
-  .topNav{display:flex;align-items:center;gap:2px;margin-left:8px}
+  .topNav{display:flex;align-items:center;gap:2px;margin-left:auto}
   .topNav a{color:var(--muted);font-size:13.5px;padding:8px 12px;border-radius:9px;transition:color .15s,background .15s}
   .topNav a:hover{color:var(--txt);background:var(--panel)}
   .topNav a.on{color:var(--txt);background:var(--panel-2)}
-  .hRight{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .hRight{margin-left:12px;display:flex;align-items:center;gap:10px}
   .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
   .lang button{background:transparent;border:0;cursor:pointer;padding:6px 11px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted-2);transition:color .15s,background .15s}
   .lang button.on{color:#04121c;background:linear-gradient(120deg,var(--a1),#c4b5fd)}
-  .hbtn{font-size:12.5px;font-weight:650;padding:9px 14px;border-radius:10px;border:1px solid var(--line-2);background:var(--panel-2);white-space:nowrap}
-  .hbtn:hover{background:rgba(255,255,255,.1)}
+  .hbtn{font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:10px;border:0;color:#04121c;
+    background:linear-gradient(120deg,var(--a1),#c4b5fd);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(125,211,252,.85);
+    transition:transform .15s var(--ease),box-shadow .15s}
+  .hbtn:hover{transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(125,211,252,.95)}
   .mobileDocs{display:none;font-size:12.5px;font-weight:600;color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:9px}
   .mobileDocs:hover{color:var(--txt);border-color:var(--line-2)}
 
   /* hero */
-  .hero{position:relative;padding-top:calc(var(--header) + 58px);padding-bottom:40px}
+  .hero{position:relative;padding-top:calc(var(--header) + 52px);padding-bottom:22px;
+    display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(24px,4vw,48px);align-items:center}
+  .heroCopy{min-width:0}
   .kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
     color:var(--a1);border:1px solid rgba(125,211,252,.26);background:rgba(125,211,252,.06);padding:6px 14px;border-radius:999px;margin-bottom:20px}
   .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a3);box-shadow:0 0 12px var(--a3)}
-  .hero h1{font-size:clamp(2.4rem,6.4vw,4.5rem);line-height:1.03;letter-spacing:-.038em;font-weight:800;max-width:16ch}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,4.2rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;max-width:15ch}
   .grad{background:linear-gradient(96deg,var(--a1),var(--a2) 52%,var(--a4));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .lead{color:var(--muted);font-size:clamp(1rem,1.6vw,1.14rem);max-width:62ch;margin-top:18px}
+  .hero .lead{color:var(--muted);font-size:clamp(.98rem,1.5vw,1.1rem);max-width:58ch;margin-top:18px}
+  .heroDeck{position:relative;height:430px;perspective:1200px}
+  .deckGlow{position:absolute;inset:8% 0 0;border-radius:50%;background:radial-gradient(circle at 55% 45%,rgba(125,211,252,.16),rgba(167,139,250,.1) 40%,transparent 68%);filter:blur(20px)}
+  .deckCard{position:absolute;width:min(276px,46%);padding:17px 18px;border:1px solid var(--line-2);border-radius:18px;
+    background:linear-gradient(160deg,rgba(20,30,48,.96),rgba(9,14,26,.96));box-shadow:0 26px 60px -28px rgba(0,0,0,.95);
+    display:flex;flex-direction:column;gap:9px;text-decoration:none;color:var(--txt);
+    transition:transform .5s var(--ease),border-color .3s,box-shadow .3s}
+  .deckCard:hover{text-decoration:none;border-color:color-mix(in srgb,var(--k) 55%,transparent);box-shadow:0 32px 70px -28px rgba(0,0,0,1),0 0 0 1px color-mix(in srgb,var(--k) 30%,transparent)}
+  .deckCard .dTop{display:flex;align-items:center;gap:10px}
+  .deckCard .icon{width:36px;height:36px;border-radius:10px}
+  .deckCard .icon svg{width:17px;height:17px}
+  .deckCard .kindBadge{margin-left:auto}
+  .deckCard b{font-size:14.6px;line-height:1.25;letter-spacing:-.02em;font-weight:680}
+  .deckCard p{font-size:11.6px;line-height:1.45;color:var(--muted);margin:0}
+  .deckCard .dMeta{display:flex;align-items:center;gap:7px;margin-top:2px}
+  .deckCard .dMeta span{font-size:9.5px;color:var(--muted-2);border:1px solid var(--line);border-radius:999px;padding:2px 6px}
+  .deckCard .dMeta em{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;color:var(--k);letter-spacing:.06em;text-transform:uppercase}
+  .d1{left:0;top:46px;transform:rotate(-7deg);z-index:1;animation:floatDeck 7s ease-in-out infinite}
+  .d2{right:0;top:136px;transform:rotate(4deg);z-index:3;animation:floatDeck 8s ease-in-out infinite .7s}
+  .d3{left:3%;bottom:12px;transform:rotate(-2deg);z-index:2;animation:floatDeck 9s ease-in-out infinite 1.3s}
+  .heroDeck:hover .d1{transform:rotate(-10deg) translate(-14px,-8px)}
+  .heroDeck:hover .d2{transform:rotate(6deg) translate(10px,-6px)}
+  .heroDeck:hover .d3{transform:rotate(0deg) translate(4px,8px)}
+  @keyframes floatDeck{0%,100%{translate:0 0}50%{translate:0 -9px}}
   .searchWrap{position:relative;display:flex;align-items:center;gap:12px;margin-top:28px;max-width:680px;
     border:1px solid var(--line-2);background:rgba(10,15,28,.78);border-radius:14px;padding:0 14px;
     box-shadow:0 18px 40px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .2s,box-shadow .2s}
@@ -124,11 +168,58 @@
   .stat b{color:var(--txt);font-weight:700}
   .stat svg{width:13px;height:13px;color:var(--a3)}
 
+  /* grid load animation */
+  .grid.gridIn{animation:gridIn .28s var(--ease)}
+  @keyframes gridIn{from{opacity:0;transform:translateY(9px)}}
+
+  /* what you can install */
+  .kinds{padding-top:52px}
+  .secHeadRow{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+  .secHeadRow h2{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.03em;line-height:1.08}
+  .secHeadRow p{color:var(--muted);font-size:13.8px;max-width:48ch;margin-left:auto}
+  .kindGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kindCard{position:relative;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(165deg,color-mix(in srgb,var(--k) 10%,transparent),rgba(255,255,255,.03) 52%,transparent);
+    padding:20px;display:flex;flex-direction:column;gap:9px;min-height:258px;color:var(--txt);
+    transition:transform .22s var(--ease),border-color .22s,box-shadow .22s;overflow:hidden}
+  .kindCard::after{content:"";position:absolute;right:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--k) 22%,transparent),transparent 65%);opacity:.5;pointer-events:none;transition:opacity .25s,transform .25s}
+  .kindCard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--k) 45%,var(--line));box-shadow:0 24px 50px -30px rgba(0,0,0,.9)}
+  .kindCard:hover::after{opacity:.9;transform:scale(1.1)}
+  .kindCard.on{border-color:color-mix(in srgb,var(--k) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--k) 35%,transparent)}
+  .kindTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+  .kindTop .icon{width:40px;height:40px;border-radius:12px}
+  .kindCount{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--muted-2);border:1px solid var(--line);background:rgba(0,0,0,.2);padding:3px 8px;border-radius:999px}
+  .kindCard > b{font-size:16.5px;letter-spacing:-.02em;font-weight:720}
+  .kindCard p{font-size:12.3px;line-height:1.5;color:var(--muted);margin:0}
+  .kindWhere{display:flex;gap:7px;font-size:10.8px;line-height:1.45;color:var(--muted-2);border-top:1px solid rgba(148,163,184,.13);padding-top:10px;margin-top:auto}
+  .kindWhere svg{width:13px;height:13px;flex:none;margin-top:1px;color:var(--k)}
+  .kindCta{display:inline-flex;align-items:center;gap:5px;font-size:10.8px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--k)}
+  .kindCta svg{width:11px;height:11px}
+
+  /* catalog head + how it works */
+  .catalog{padding-top:62px}
+  .catalogHead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:4px}
+  .catalogHead h2{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.03em;line-height:1.05}
+  .catalogHead p{color:var(--muted);font-size:13.8px;margin-top:8px;max-width:56ch}
+  .catalogHead .btn{flex:none}
+  .how{padding-top:54px}
+  .howGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .howStep{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);display:flex;gap:13px;align-items:flex-start}
+  .howStep .num{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;font-family:ui-monospace,Consolas,monospace;color:#04121c;background:linear-gradient(135deg,var(--a1),var(--a2))}
+  .howStep h3{font-size:14px;margin-bottom:3px;letter-spacing:-.01em}
+  .howStep p{font-size:12.4px;color:var(--muted);line-height:1.5;margin:0}
+  .howNote{margin-top:14px;font-size:11.5px;color:var(--muted-2);display:flex;align-items:center;gap:7px}
+  .howNote svg{width:13px;height:13px;color:var(--a3);flex:none}
+
   /* toolbar */
   .catalog{padding-top:14px}
   .toolbar{position:sticky;top:var(--header);z-index:50;margin:0 -22px;padding:12px 22px;
     background:rgba(4,6,15,.86);backdrop-filter:blur(16px) saturate(130%);border-bottom:1px solid var(--line)}
-  .toolbarTop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .toolbarTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .toolSearch{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#0b1120;border-radius:9px;padding:0 10px;flex:0 1 230px;min-width:180px}
+  .toolSearch svg{width:14px;height:14px;color:var(--muted-2);flex:none}
+  .toolSearch input{width:100%;background:transparent;border:0;outline:none;color:var(--txt);font-size:12.5px;padding:8px 0}
   .kindTabs{display:flex;gap:6px;flex-wrap:wrap}
   .kindTabs button{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12.5px;font-weight:600;
     border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 12px;border-radius:999px;transition:all .16s var(--ease)}
@@ -157,28 +248,36 @@
 
   /* grid + cards */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .card{position:relative;display:flex;flex-direction:column;gap:11px;padding:20px;min-height:246px;
-    border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
-    transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .22s;overflow:hidden}
-  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .22s;
-    background:linear-gradient(145deg,color-mix(in srgb,var(--k) 55%,transparent),transparent 45%);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-  .card:hover{transform:translateY(-3px);border-color:var(--line-2);background:var(--panel-2);box-shadow:0 26px 54px -32px rgba(0,0,0,.9)}
-  .card:hover::before{opacity:1}
+  .grid.gridIn{animation:gridIn .28s var(--ease)}
+  @keyframes gridIn{from{opacity:0;transform:translateY(9px)}}
   .k-skill{--k:var(--k-skill)} .k-extension{--k:var(--k-extension)}
   .k-app{--k:var(--k-app)} .k-forge{--k:var(--k-forge)}
-  .cardTop{display:flex;align-items:center;gap:10px}
   .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
     background:color-mix(in srgb,var(--k,var(--a1)) 12%,transparent);border:1px solid color-mix(in srgb,var(--k,var(--a1)) 30%,transparent);color:var(--k,var(--a1))}
   .icon svg{width:20px;height:20px}
-  .kindBadge{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  .kindBadge{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
     color:var(--k,var(--a1));border:1px solid color-mix(in srgb,var(--k,var(--a1)) 26%,transparent);
-    background:color-mix(in srgb,var(--k,var(--a1)) 8%,transparent);padding:4px 8px;border-radius:999px}
+    background:color-mix(in srgb,var(--k,var(--a1)) 8%,transparent);padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--panel);overflow:hidden;transition:transform .24s var(--ease),border-color .24s,box-shadow .24s,background .24s}
+  .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--k) 40%,var(--line-2));background:var(--panel-2);box-shadow:0 28px 58px -34px rgba(0,0,0,.95)}
+  .cover{position:relative;height:96px;flex:none;border-bottom:1px solid rgba(148,163,184,.12);
+    background:linear-gradient(130deg,color-mix(in srgb,var(--k) 26%,transparent),color-mix(in srgb,var(--k) 7%,transparent) 55%,transparent)}
+  .cover::before{content:"";position:absolute;inset:0;opacity:.55;
+    background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.18) 1px,transparent 0);background-size:14px 14px;
+    mask-image:linear-gradient(110deg,#000,transparent 62%);-webkit-mask-image:linear-gradient(110deg,#000,transparent 62%)}
+  .coverIcon{position:absolute;right:10px;bottom:-18px;color:var(--k);opacity:.28;transition:transform .35s var(--ease),opacity .3s}
+  .coverIcon svg{width:86px;height:86px;stroke-width:1.1}
+  .card:hover .coverIcon{transform:rotate(-8deg) scale(1.07);opacity:.42}
+  .cover .kindBadge{position:absolute;left:14px;top:13px;margin:0}
+  .feat{position:absolute;right:12px;top:12px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:#1f1603;background:linear-gradient(120deg,#fbbf24,#fde68a);padding:3px 7px;border-radius:999px}
+  .cardBody{display:flex;flex-direction:column;gap:10px;padding:16px 18px 17px;flex:1;min-height:190px}
   .card h3{font-size:16.5px;line-height:1.25;letter-spacing:-.02em;font-weight:720}
   .card h3 a{color:var(--txt)}
   .card h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
   .card:hover h3 a{color:#fff}
-  .card .summary{color:var(--muted);font-size:13.3px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .summary{color:var(--muted);font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .tagList{display:flex;gap:6px;flex-wrap:wrap}
   .tag{font-size:10px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:2px 7px;border-radius:999px;white-space:nowrap}
   .cardFoot{margin-top:auto;padding-top:11px;border-top:1px solid rgba(148,163,184,.12);display:flex;align-items:center;gap:8px;min-height:38px}
@@ -187,8 +286,9 @@
   .cardFoot .byline{font-size:10.5px;color:var(--muted-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .cardFoot .byline .v{color:var(--a3)}
   .instBtn{position:relative;z-index:2;margin-left:auto;display:inline-flex;align-items:center;gap:5px;cursor:pointer;
-    font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:8px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--txt);transition:background .15s,border-color .15s}
-  .instBtn:hover{background:rgba(125,211,252,.14);border-color:rgba(125,211,252,.45)}
+    font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:8px;border:1px solid color-mix(in srgb,var(--k) 35%,var(--line-2));
+    background:color-mix(in srgb,var(--k) 9%,transparent);color:var(--txt);transition:background .15s,border-color .15s}
+  .instBtn:hover{background:color-mix(in srgb,var(--k) 18%,transparent);border-color:color-mix(in srgb,var(--k) 60%,transparent)}
   .instBtn svg{width:12px;height:12px}
 
   .skeleton{position:relative;min-height:246px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
@@ -226,10 +326,15 @@
 
   /* detail */
   .detail{padding-top:calc(var(--header) + 26px);padding-bottom:30px}
+  .detailTop{margin-bottom:8px}
+  .detailTop .factRow{margin-bottom:0}
   .crumbs{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted-2);margin-bottom:18px;flex-wrap:wrap}
   .crumbs a{color:var(--muted)}
   .crumbs a:hover{color:var(--txt);text-decoration:underline}
   .crumbs a svg{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:2px}
+  .crumbsBack{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;color:var(--muted);font:inherit}
+  .crumbsBack:hover{color:var(--txt);text-decoration:underline}
+  .crumbsBack svg{width:12px;height:12px}
   .crumbs .sep{opacity:.45}
   .detailGrid{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:34px;align-items:start}
   .detailMain{min-width:0}
@@ -355,6 +460,33 @@
   .linkLine:hover{color:var(--txt);text-decoration:underline}
   .linkLine svg{width:12px;height:12px}
 
+  /* item overlay — detail opens over the catalog, scroll stays put */
+  body.itemOpen{overflow:hidden}
+  .itemOverlay{position:fixed;inset:0;z-index:115;display:flex;align-items:center;justify-content:center;padding:30px 20px}
+  .itemScrim{position:absolute;inset:0;background:rgba(2,4,10,.7);backdrop-filter:blur(7px) saturate(120%);animation:fadeIn .24s ease both}
+  .itemSheet{position:relative;width:min(1180px,100%);height:min(90vh,1000px);display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(180deg,#0b1220,#080d18);border:1px solid var(--line-2);border-radius:22px;
+    box-shadow:0 50px 110px -40px rgba(0,0,0,.98);animation:sheetIn .38s var(--ease) both}
+  @keyframes fadeIn{from{opacity:0}}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(28px) scale(.982)}}
+  @keyframes fadeOut{to{opacity:0}}
+  @keyframes sheetOut{to{opacity:0;transform:translateY(20px) scale(.99)}}
+  .itemOverlay.closing .itemScrim{animation:fadeOut .17s ease both}
+  .itemOverlay.closing .itemSheet{animation:sheetOut .19s ease both}
+  .itemBar{flex:none;display:flex;align-items:center;gap:9px;padding:12px 16px 12px 20px;border-bottom:1px solid var(--line);
+    background:rgba(6,10,19,.92);backdrop-filter:blur(12px)}
+  .itemBarBrand{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .itemBarBrand svg{width:14px;height:14px;color:var(--a1)}
+  .itemClose{margin-left:auto;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;cursor:pointer;
+    border:1px solid var(--line);background:var(--panel-2);color:var(--muted);transition:color .15s,background .15s,border-color .15s}
+  .itemClose:hover{color:var(--txt);border-color:var(--line-2);background:rgba(255,255,255,.1)}
+  .itemClose svg{width:16px;height:16px}
+  .itemScroll{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable}
+  .itemSheet .detail{padding:22px 26px 42px}
+  .itemSheet .detailSide{top:16px}
+  .itemSheet .installCard{max-width:none}
+  .itemSheet .detailHead h1{font-size:clamp(1.7rem,3.2vw,2.45rem)}
+
   /* install sheet */
   .sheetWrap{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px}
   .sheetScrim{position:absolute;inset:0;background:rgba(2,4,10,.72);backdrop-filter:blur(4px)}
@@ -409,20 +541,28 @@
 
   @media (max-width:1080px){
     .grid{grid-template-columns:repeat(2,1fr)}
+    .kindGrid{grid-template-columns:repeat(2,1fr)}
     .detailGrid{grid-template-columns:minmax(0,1fr) 310px;gap:26px}
+    .heroDeck{height:390px}
+  }
+  @media (max-width:1180px){
+    .hero{grid-template-columns:1fr;padding-bottom:10px}
+    .heroDeck{display:none}
+    .hero h1{max-width:18ch}
   }
   @media (max-width:900px){
     .topNav{display:none}
-    .hbtn{display:none}
-    .mobileDocs{display:inline-block}
+    .hRight{margin-left:auto}
     .detailGrid{grid-template-columns:1fr}
     .detailSide{position:static;order:-1}
     .installCard{max-width:520px}
+    .howGrid{grid-template-columns:1fr}
   }
   @media (max-width:760px){
     .grid{grid-template-columns:1fr}
     .toolbar{position:static;margin:0;padding:12px 0;border-radius:0}
     .toolbarRight{width:100%;justify-content:space-between;gap:10px}
+    .toolSearch{flex:1 1 100%}
     .panels{grid-template-columns:1fr}
     .tagLabel{display:none}
     .hero{padding-top:calc(var(--header) + 38px)}
@@ -432,6 +572,20 @@
     .reqTable dd{margin-bottom:9px}
     .sheetWrap{place-items:end center;padding:0}
     .sheet{border-radius:20px 20px 0 0;max-height:90vh;width:100%}
+    .itemOverlay{padding:0}
+    .itemSheet{height:100%;max-height:none;border-radius:0;border:0}
+    .itemSheet .detail{padding:16px 18px 34px}
+    .itemSheet .detailSide{top:10px}
+    .secHeadRow p{margin-left:0}
+    .catalogHead .btn{display:none}
+  }
+  @media (max-width:640px){
+    .kindGrid{grid-template-columns:1fr}
+    .kindCard{min-height:0}
+  }
+  @media (max-width:520px){
+    .brand .storeTag{display:none}
+    .hbtn{font-size:11.5px;padding:8px 11px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
@@ -469,6 +623,7 @@
     <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4h-4a4 4 0 0 0-3 1.5V20a2.5 2.5 0 0 1 2.5-2.5H20z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2.5 7l9.5 6 9.5-6"/></symbol>
@@ -477,8 +632,12 @@
 </svg>
 
 <div class="bgAurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bgBeam" aria-hidden="true"></div>
 <div class="bgGrid" aria-hidden="true"></div>
+<div class="bgDots" aria-hidden="true"></div>
+<div class="bgSpot" id="bgSpot" aria-hidden="true"></div>
 <div class="bgNoise" aria-hidden="true"></div>
+<div class="bgVignette" aria-hidden="true"></div>
 
 <header class="siteHead">
   <div class="hwrap">
@@ -488,18 +647,18 @@
       <span class="storeTag" data-i18n="nav.store">Store</span>
     </a>
     <nav class="topNav" aria-label="Main">
-      <a href="./" data-i18n="nav.home">Home</a>
-      <a href="docs.html" data-i18n="nav.docs">Docs</a>
+      <a href="./#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+      <a href="./#product" data-i18n="nav.product">Product</a>
+      <a href="./#privacy" data-i18n="nav.privacy">Privacy</a>
       <a href="store.html" class="on" aria-current="page" data-i18n="nav.store">Store</a>
-      <a href="https://github.com/raxiomlab/assistio/releases" target="_blank" rel="noopener" data-i18n="nav.releases">Releases</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a>
     </nav>
     <div class="hRight">
-      <a class="mobileDocs" href="docs.html" data-i18n="nav.docs">Docs</a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" class="on">EN</button>
         <button type="button" data-lang="pt">PT</button>
       </div>
-      <a class="hbtn" href="./#download" data-i18n="nav.get">Get AssistIO</a>
+      <a class="hbtn" href="./#download" data-i18n="nav.download">Download</a>
     </div>
   </div>
 </header>
@@ -522,15 +681,32 @@
     <span data-i18n="footer.rights">© 2026 Rodrigo — RaxiomLab. All rights reserved.</span>
     <nav aria-label="Footer">
       <a href="./" data-i18n="nav.home">Home</a>
-      <a href="docs.html" data-i18n="nav.docs">Docs</a>
+      <a href="./#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+      <a href="./#product" data-i18n="nav.product">Product</a>
+      <a href="./#privacy" data-i18n="nav.privacy">Privacy</a>
       <a href="store.html" data-i18n="nav.store">Store</a>
-      <a href="./#download" data-i18n="nav.get">Get AssistIO</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a>
+      <a href="./#download" data-i18n="nav.download">Download</a>
       <a href="docs.html?file=license.md" data-i18n="nav.license">License</a>
       <a href="mailto:rodrigoramosrs2@hotmail.com" data-i18n="nav.contact">Contact</a>
     </nav>
     <p class="footNote" data-i18n="footer.note">Resources are public definitions; the install is always explicit.</p>
   </div>
 </footer>
+
+<!-- item detail opens as a panel over the catalog -->
+<div class="itemOverlay" id="itemOverlay" hidden>
+  <div class="itemScrim" data-item-close></div>
+  <div class="itemSheet" role="dialog" aria-modal="true" aria-labelledby="itemTitle">
+    <div class="itemBar">
+      <span class="itemBarBrand"><svg aria-hidden="true"><use href="#i-store"/></svg><span data-i18n="nav.store">Store</span></span>
+      <button class="itemClose" type="button" data-item-close aria-label="Close">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="itemScroll" id="itemContent"></div>
+  </div>
+</div>
 
 <div class="sheetWrap" id="sheet" hidden>
   <div class="sheetScrim" data-sheet-close></div>
@@ -569,20 +745,36 @@
   /* ------------------------------------------------------------------ i18n */
   var I18N = {
     en: {
-      "nav.home":"Home","nav.docs":"Docs","nav.store":"Store","nav.releases":"Releases","nav.get":"Get AssistIO",
+      "nav.home":"Home","nav.docs":"Docs","nav.store":"Store","nav.releases":"Releases","nav.get":"Get AssistIO","nav.product":"Product","nav.download":"Download","nav.capabilities":"Capabilities","nav.privacy":"Privacy",
       "nav.license":"License","nav.contact":"Contact",
       "hero.kicker":"AssistIO Store",
-      "hero.title":'Find it. Click it. <span class="grad">Installed.</span>',
+      "hero.title":'Make your agent <span class="grad">more capable.</span>',
       "hero.sub":"Skills, extensions, internal apps and Forge plugins — each resource has a permalink that hands the install to AssistIO. You confirm inside the app; nothing runs from the browser.",
       "hero.search":"Search resources, tags, publishers…",
       "stat.items":"resources","stat.kinds":"resource types","stat.verified":"first-party verified","stat.local":"local-first by default",
       "kind.all":"All",
-      "filter.tags":"Tags","filter.verified":"Verified only","filter.sort":"Sort",
+      "filter.tags":"Tags","filter.verified":"Verified only","filter.sort":"Sort","filter.search":"Search…",
       "sort.featured":"Featured","sort.new":"Newest","sort.az":"A–Z","sort.popular":"Most installed",
       "filter.clear":"Clear filters",
       "count.one":"{n} resource","count.many":"{n} resources",
       "empty.title":"Nothing matches","empty.sub":"Try fewer filters, or search for a broader term.",
-      "card.install":"Install","card.new":"New","card.by":"by","installs":"{n} installs",
+      "card.install":"Install","card.new":"New","card.by":"by","installs":"{n} installs","card.featured":"Featured",
+      "kinds.kicker":"What you can install","kinds.title":"Four kinds. One install flow.",
+      "kinds.sub":"Each kind changes a different part of AssistIO. Everything is verified the same way and removed from the same place.",
+      "kind.where.skill":"Skills library and agent instructions",
+      "kind.where.extension":"Command palette, Agents and Appearance",
+      "kind.where.app":"The Apps shelf inside AssistIO",
+      "kind.where.forge":"The agent's tool list, with its own permissions",
+      "kind.browse":"Browse",
+      "catalog.kicker":"The catalog","catalog.title":"Browse everything",
+      "catalog.sub":"Search, filter and open any resource. The install is always one confirmation away.",
+      "catalog.explainer":"What can I install?",
+      "how.kicker":"How installs work","how.title":"From link to running in three steps.",
+      "how.s1t":"Find it","how.s1d":"Search or filter, then open the resource to read exactly what it adds.",
+      "how.s2t":"Hand it to AssistIO","how.s2d":"The permalink opens the app, which fetches the public manifest and verifies its hash.",
+      "how.s3t":"Confirm","how.s3d":"The app shows the source, permissions and version. Nothing is written before you approve.",
+      "how.note":"Skills and extensions are declarative. Apps run in a sandbox. Forge plugins declare every permission.",
+      "deck.aria":"Featured resources",
       "install.trigger":"Install in AssistIO",
       "install.note":"AssistIO opens and asks you to confirm. Nothing installs from this page.",
       "install.checking":"Checking manifest integrity…","install.ok":"SHA-256 verified",
@@ -626,20 +818,36 @@
       "loading":"Loading the store…"
     },
     pt: {
-      "nav.home":"Início","nav.docs":"Docs","nav.store":"Loja","nav.releases":"Lançamentos","nav.get":"Baixar AssistIO",
+      "nav.home":"Início","nav.docs":"Docs","nav.store":"Loja","nav.releases":"Lançamentos","nav.get":"Baixar AssistIO","nav.product":"Produto","nav.download":"Baixar","nav.capabilities":"Recursos","nav.privacy":"Privacidade",
       "nav.license":"Licença","nav.contact":"Contato",
       "hero.kicker":"Loja do AssistIO",
-      "hero.title":'Encontre. Clique. <span class="grad">Instalado.</span>',
+      "hero.title":'Deixe seu agente <span class="grad">mais capaz.</span>',
       "hero.sub":"Skills, extensões, apps internos e plugins Forge — cada recurso tem um permalink que entrega a instalação ao AssistIO. Você confirma dentro do app; nada roda pelo navegador.",
       "hero.search":"Buscar recursos, tags, publishers…",
       "stat.items":"recursos","stat.kinds":"tipos de recurso","stat.verified":"verificados em primeira mão","stat.local":"local-first por padrão",
       "kind.all":"Todos",
-      "filter.tags":"Tags","filter.verified":"Só verificados","filter.sort":"Ordenar",
+      "filter.tags":"Tags","filter.verified":"Só verificados","filter.sort":"Ordenar","filter.search":"Buscar…",
       "sort.featured":"Destaques","sort.new":"Mais recentes","sort.az":"A–Z","sort.popular":"Mais instalados",
       "filter.clear":"Limpar filtros",
       "count.one":"{n} recurso","count.many":"{n} recursos",
       "empty.title":"Nada encontrado","empty.sub":"Tente menos filtros ou um termo mais amplo.",
-      "card.install":"Instalar","card.new":"Novo","card.by":"por","installs":"{n} instalações",
+      "card.install":"Instalar","card.new":"Novo","card.by":"por","installs":"{n} instalações","card.featured":"Destaque",
+      "kinds.kicker":"O que dá para instalar","kinds.title":"Quatro tipos. Um fluxo de instalação.",
+      "kinds.sub":"Cada tipo muda uma parte diferente do AssistIO. Tudo é verificado do mesmo jeito e removido do mesmo lugar.",
+      "kind.where.skill":"Biblioteca de Skills e instruções do agente",
+      "kind.where.extension":"Paleta de comandos, Agentes e Aparência",
+      "kind.where.app":"A prateleira de Apps dentro do AssistIO",
+      "kind.where.forge":"A lista de ferramentas do agente, com permissões próprias",
+      "kind.browse":"Explorar",
+      "catalog.kicker":"O catálogo","catalog.title":"Explore tudo",
+      "catalog.sub":"Busque, filtre e abra qualquer recurso. A instalação está sempre a uma confirmação de distância.",
+      "catalog.explainer":"O que dá para instalar?",
+      "how.kicker":"Como a instalação funciona","how.title":"Do link ao funcionando em três passos.",
+      "how.s1t":"Encontre","how.s1d":"Busque ou filtre e abra o recurso para ler exatamente o que ele adiciona.",
+      "how.s2t":"Entregue ao AssistIO","how.s2d":"O permalink abre o app, que baixa o manifesto público e verifica o hash.",
+      "how.s3t":"Confirme","how.s3d":"O app mostra a origem, as permissões e a versão. Nada é gravado antes da sua aprovação.",
+      "how.note":"Skills e extensões são declarativas. Apps rodam em sandbox. Plugins Forge declaram cada permissão.",
+      "deck.aria":"Recursos em destaque",
       "install.trigger":"Instalar no AssistIO",
       "install.note":"O AssistIO abre e pede confirmação. Nada é instalado por esta página.",
       "install.checking":"Verificando a integridade do manifesto…","install.ok":"SHA-256 verificado",
@@ -711,7 +919,8 @@
     currentItem: null,
     currentManifest: null,
     autoInstallTried: false,
-    recorded: {}
+    recorded: {},
+    lastTrigger: null
   };
 
   /* ------------------------------------------------------------ utilities */
@@ -784,6 +993,93 @@
     return crypto.subtle.digest("SHA-256", buffer).then(function(digest){
       return Array.prototype.map.call(new Uint8Array(digest), function(b){ return b.toString(16).padStart(2, "0"); }).join("");
     });
+  }
+
+  /* ---------------------------------------------------------- item overlay */
+  function lockPageScroll(){
+    var sw = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.paddingRight = sw > 0 ? sw + "px" : "";
+    var head = document.querySelector(".siteHead");
+    if(head) head.style.paddingRight = sw > 0 ? sw + "px" : "";
+    document.body.classList.add("itemOpen");
+  }
+  function unlockPageScroll(){
+    document.body.classList.remove("itemOpen");
+    document.body.style.paddingRight = "";
+    var head = document.querySelector(".siteHead");
+    if(head) head.style.paddingRight = "";
+  }
+  function overlayOpen(){
+    var overlay = $("#itemOverlay");
+    return !!overlay && !overlay.hidden;
+  }
+  function openItemOverlay(item, opts){
+    opts = opts || {};
+    var overlay = $("#itemOverlay");
+    if(!overlay || !item) return;
+    state.currentItem = item;
+    state.route = { view:"item", id:item.id, install:!!opts.install };
+    state.autoInstallTried = false;
+    clearTimeout(hideItemOverlay._timer);
+    overlay.hidden = false;
+    overlay.classList.remove("closing");
+    lockPageScroll();
+    $$(".siteHead, #view, footer").forEach(function(node){ node.inert = true; });
+    renderItem(item);
+    var scroll = $(".itemScroll");
+    if(scroll) scroll.scrollTop = 0;
+    var close = $(".itemClose");
+    if(close){
+      close.setAttribute("aria-label", state.lang === "pt" ? "Fechar" : "Close");
+      close.focus();
+    }
+    if(opts.push){
+      history.pushState({ store:true }, "", "?r=" + encodeURIComponent(item.id) + (opts.install ? "&install=1" : ""));
+    }
+    if(opts.install) setTimeout(tryAutoInstall, 650);
+  }
+  function hideItemOverlay(){
+    var overlay = $("#itemOverlay");
+    if(!overlay || overlay.hidden) return;
+    if($("#sheet") && !$("#sheet").hidden) closeSheet();
+    overlay.classList.add("closing");
+    clearTimeout(hideItemOverlay._timer);
+    hideItemOverlay._timer = setTimeout(function(){
+      overlay.hidden = true;
+      overlay.classList.remove("closing");
+      var content = $("#itemContent");
+      if(content) content.innerHTML = "";
+      unlockPageScroll();
+      $$(".siteHead, #view, footer").forEach(function(node){ node.inert = false; });
+      state.currentItem = null;
+      state.currentManifest = null;
+      state.route = { view:"home", id:"", install:false };
+      setMeta("AssistIO Store — skills, extensions, apps and Forge plugins",
+        "Discover skills, extensions, internal apps and Forge plugins for AssistIO. Every resource has a permalink that hands the install to the app.",
+        new URL(location.pathname, location.origin).href);
+      if(state.lastTrigger && document.contains(state.lastTrigger)){
+        try { state.lastTrigger.focus(); } catch(e){}
+      }
+      state.lastTrigger = null;
+    }, 180);
+  }
+  function requestCloseItem(){
+    if(!overlayOpen()) return;
+    closeSheet();
+    if(history.state && history.state.store === true){
+      history.back();
+    } else {
+      state.route = { view:"home", id:"", install:false };
+      writeRoute(true);
+      hideItemOverlay();
+    }
+  }
+  function openItem(id){
+    var item = findItem(id);
+    if(!item) return;
+    var trigger = document.querySelector('.card[data-card="' + id + '"] a, .deckCard[data-item="' + id + '"]');
+    state.lastTrigger = trigger || document.activeElement;
+    openItemOverlay(item, { push:true, install:false });
   }
 
   /* --------------------------------------------------------------- routing */
@@ -880,7 +1176,6 @@
         state.config = config || {};
         render();
         loadStats();
-        if(state.route.view === "item" && state.route.install) tryAutoInstall();
       });
     }).catch(function(){
       renderFatal();
@@ -924,8 +1219,18 @@
   function render(){
     document.documentElement.lang = state.lang;
     applyStaticI18n();
-    if(state.route.view === "item") renderItem();
-    else renderHome();
+    var item = state.route.view === "item" ? findItem(state.route.id) : null;
+    if(item){
+      if(!$("#grid") || overlayOpen()){
+        var y = window.scrollY;
+        renderHome();
+        if(y) window.scrollTo(0, y);
+      }
+      if(overlayOpen()) renderItem(item);
+      else openItemOverlay(item, { push:false, install:state.route.install });
+      return;
+    }
+    renderHome();
   }
 
   function setMeta(title, description, canonical){
@@ -936,34 +1241,88 @@
     if(link) link.setAttribute("href", canonical);
   }
 
+  function deckCard(item, index){
+    var kind = state.catalog.kinds.filter(function(k){ return k.id === item.kind; })[0];
+    return '<a class="deckCard d' + (index + 1) + ' k-' + esc(item.kind) + '" href="?r=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' +
+      '<span class="dTop"><span class="icon">' + icon(item.icon || KIND_ICON[item.kind] || "package") + '</span>' +
+      '<span class="kindBadge">' + esc(kind ? pick(kind.name) : item.kind) + '</span></span>' +
+      '<b>' + esc(pick(item.name)) + '</b>' +
+      '<p>' + esc(pick(item.summary)) + '</p>' +
+      '<span class="dMeta"><span>v' + esc(item.version) + '</span><em>' + esc(t("card.install")) + '</em></span>' +
+    '</a>';
+  }
+
+  function kindCard(kind){
+    var count = state.catalog.items.filter(function(item){ return item.kind === kind.id; }).length;
+    return '<button type="button" class="kindCard k-' + esc(kind.id) + (state.filters.kind === kind.id ? ' on' : '') + '" data-kind-card="' + esc(kind.id) + '">' +
+      '<span class="kindTop"><span class="icon">' + icon(kind.icon) + '</span><span class="kindCount">' + count + '</span></span>' +
+      '<b>' + esc(pick(kind.name)) + '</b>' +
+      '<p>' + esc(pick(kind.blurb)) + '</p>' +
+      '<span class="kindWhere">' + icon("layers") + esc(t("kind.where." + kind.id)) + '</span>' +
+      '<span class="kindCta">' + esc(t("kind.browse")) + icon("arrow") + '</span>' +
+    '</button>';
+  }
+
+  function howStep(number, titleKey, descKey){
+    return '<article class="howStep"><span class="num">' + number + '</span><div><h3>' + esc(t(titleKey)) + '</h3><p>' + esc(t(descKey)) + '</p></div></article>';
+  }
+
   function renderHome(){
     var items = state.catalog.items;
     var verified = items.filter(function(i){ return i.verified; }).length;
-    var kindCount = state.catalog.kinds.length;
     var canonical = new URL(location.pathname, location.origin).href;
     setMeta("AssistIO Store — skills, extensions, apps and Forge plugins",
       "Discover skills, extensions, internal apps and Forge plugins for AssistIO. Every resource has a permalink that hands the install to the app.",
       canonical);
 
+    var featured = items.filter(function(item){ return item.featured; });
+    if(featured.length < 3) featured = items.slice(0, 3);
+    var deckItems = [];
+    ["skill", "extension", "app", "forge"].forEach(function(kind){
+      if(deckItems.length >= 3) return;
+      var pickItem = featured.filter(function(item){ return item.kind === kind; })[0];
+      if(pickItem) deckItems.push(pickItem);
+    });
+    if(deckItems.length < 3){
+      items.forEach(function(item){ if(deckItems.length < 3 && deckItems.indexOf(item) < 0) deckItems.push(item); });
+    }
+    var deck = deckItems.map(function(item, index){ return deckCard(item, index); }).join("");
+    var kinds = state.catalog.kinds.map(kindCard).join("");
+
     $("#view").innerHTML =
       '<section class="hero wrap">' +
-        '<span class="kicker" data-i18n="hero.kicker">' + esc(t("hero.kicker")) + '</span>' +
-        '<h1>' + t("hero.title") + '</h1>' +
-        '<p class="lead">' + esc(t("hero.sub")) + '</p>' +
-        '<div class="searchWrap">' + icon("search") +
-          '<input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="' + esc(t("hero.search")) + '" placeholder="' + esc(t("hero.search")) + '">' +
-          '<kbd>/</kbd>' +
+        '<div class="heroCopy">' +
+          '<span class="kicker" data-i18n="hero.kicker">' + esc(t("hero.kicker")) + '</span>' +
+          '<h1>' + t("hero.title") + '</h1>' +
+          '<p class="lead">' + esc(t("hero.sub")) + '</p>' +
+          '<div class="searchWrap">' + icon("search") +
+            '<input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="' + esc(t("hero.search")) + '" placeholder="' + esc(t("hero.search")) + '">' +
+            '<kbd>/</kbd>' +
+          '</div>' +
+          '<div class="statRow">' +
+            '<span class="stat">' + icon("package") + '<b>' + items.length + '</b> ' + esc(t("stat.items")) + '</span>' +
+            '<span class="stat">' + icon("grid") + '<b>' + state.catalog.kinds.length + '</b> ' + esc(t("stat.kinds")) + '</span>' +
+            '<span class="stat">' + icon("shield") + '<b>' + verified + '</b> ' + esc(t("stat.verified")) + '</span>' +
+            '<span class="stat">' + icon("check") + esc(t("stat.local")) + '</span>' +
+          '</div>' +
         '</div>' +
-        '<div class="statRow">' +
-          '<span class="stat">' + icon("package") + '<b>' + items.length + '</b> ' + esc(t("stat.items")) + '</span>' +
-          '<span class="stat">' + icon("grid") + '<b>' + kindCount + '</b> ' + esc(t("stat.kinds")) + '</span>' +
-          '<span class="stat">' + icon("shield") + '<b>' + verified + '</b> ' + esc(t("stat.verified")) + '</span>' +
-          '<span class="stat">' + icon("check") + esc(t("stat.local")) + '</span>' +
-        '</div>' +
+        '<div class="heroDeck" role="group" aria-label="' + esc(t("deck.aria")) + '"><div class="deckGlow" aria-hidden="true"></div>' + deck + '</div>' +
       '</section>' +
-      '<section class="catalog wrap" aria-label="Catalog">' +
+      '<section class="kinds wrap" id="kinds">' +
+        '<div class="secHeadRow"><div><span class="kicker">' + esc(t("kinds.kicker")) + '</span><h2>' + esc(t("kinds.title")) + '</h2></div>' +
+          '<p>' + esc(t("kinds.sub")) + '</p></div>' +
+        '<div class="kindGrid" id="kindGrid">' + kinds + '</div>' +
+      '</section>' +
+      '<section class="catalog wrap" id="catalog" aria-label="' + esc(t("catalog.title")) + '">' +
+        '<div class="catalogHead">' +
+          '<div><span class="kicker">' + esc(t("catalog.kicker")) + '</span><h2>' + esc(t("catalog.title")) + '</h2><p>' + esc(t("catalog.sub")) + '</p></div>' +
+          '<a class="btn ghost" href="#kinds">' + icon("info") + esc(t("catalog.explainer")) + '</a>' +
+        '</div>' +
         '<div class="toolbar">' +
           '<div class="toolbarTop">' +
+            '<label class="toolSearch">' + icon("search") +
+              '<input id="q2" type="search" autocomplete="off" spellcheck="false" aria-label="' + esc(t("hero.search")) + '" placeholder="' + esc(t("filter.search")) + '">' +
+            '</label>' +
             '<div class="kindTabs" id="kindTabs" role="group" aria-label="' + esc(t("stat.kinds")) + '"></div>' +
             '<div class="toolbarRight">' +
               '<label class="check"><input type="checkbox" id="verifiedFilter"><span>' + esc(t("filter.verified")) + '</span></label>' +
@@ -976,7 +1335,6 @@
                 '</select>' +
               '</label>' +
             '</div>' +
-          '</div>' +
           '</div>' +
         '</div>' +
         '<div class="tagRow"><span class="tagLabel">' + esc(t("filter.tags")) + '</span><div class="tagChips" id="tagChips"></div></div>' +
@@ -991,6 +1349,15 @@
           '<p>' + esc(t("empty.sub")) + '</p>' +
           '<button type="button" class="btn ghost" id="emptyClear">' + esc(t("filter.clear")) + '</button>' +
         '</div>' +
+      '</section>' +
+      '<section class="how wrap" id="how">' +
+        '<div class="secHeadRow"><div><span class="kicker">' + esc(t("how.kicker")) + '</span><h2>' + esc(t("how.title")) + '</h2></div></div>' +
+        '<div class="howGrid">' +
+          howStep(1, "how.s1t", "how.s1d") +
+          howStep(2, "how.s2t", "how.s2d") +
+          howStep(3, "how.s3t", "how.s3d") +
+        '</div>' +
+        '<p class="howNote">' + icon("shield") + esc(t("how.note")) + '</p>' +
       '</section>' +
       '<section class="panels wrap">' +
         '<article class="panel">' +
@@ -1019,17 +1386,24 @@
 
   function bindHome(){
     var search = $("#q");
-    if(search){
-      search.value = state.filters.q;
+    var search2 = $("#q2");
+    function applyQuery(value){
+      state.filters.q = value.trim();
+      if(search && search.value !== state.filters.q) search.value = state.filters.q;
+      if(search2 && search2.value !== state.filters.q) search2.value = state.filters.q;
+      applyFilters(true);
+    }
+    function bindSearch(input){
+      if(!input) return;
+      input.value = state.filters.q;
       var timer = 0;
-      search.addEventListener("input", function(){
+      input.addEventListener("input", function(){
         clearTimeout(timer);
-        timer = setTimeout(function(){
-          state.filters.q = search.value.trim();
-          applyFilters(true);
-        }, 130);
+        timer = setTimeout(function(){ applyQuery(input.value); }, 130);
       });
     }
+    bindSearch(search);
+    bindSearch(search2);
 
     var tabs = $("#kindTabs");
     if(tabs){
@@ -1052,6 +1426,18 @@
         if(index >= 0) state.filters.tags.splice(index, 1);
         else state.filters.tags.push(tag);
         applyFilters(true);
+      });
+    }
+
+    var kindGrid = $("#kindGrid");
+    if(kindGrid){
+      kindGrid.addEventListener("click", function(e){
+        var card = e.target.closest("[data-kind-card]");
+        if(!card) return;
+        state.filters.kind = card.getAttribute("data-kind-card");
+        applyFilters(true);
+        var cat = document.getElementById("catalog");
+        if(cat) cat.scrollIntoView({ behavior:"smooth", block:"start" });
       });
     }
 
@@ -1082,6 +1468,7 @@
   function clearFilters(){
     state.filters = { q:"", kind:"", tags:[], verified:false, sort:"featured" };
     var search = $("#q"); if(search) search.value = "";
+    var search2 = $("#q2"); if(search2) search2.value = "";
     applyFilters(true);
   }
 
@@ -1188,6 +1575,11 @@
     }
     var clear = $("#clearFilters");
     if(clear) clear.hidden = !(state.filters.q || state.filters.kind || state.filters.tags.length || state.filters.verified || state.filters.sort !== "featured");
+    $$(".kindCard").forEach(function(card){
+      var on = card.getAttribute("data-kind-card") === state.filters.kind;
+      card.classList.toggle("on", on);
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
 
   function applyFilters(sync){
@@ -1195,6 +1587,9 @@
     var items = filterItems();
     var grid = $("#grid");
     grid.innerHTML = items.map(renderCard).join("");
+    grid.classList.remove("gridIn");
+    void grid.offsetWidth;
+    grid.classList.add("gridIn");
     grid.setAttribute("aria-busy", "false");
     var count = $("#resultCount");
     if(count) count.textContent = countText(items.length);
@@ -1218,31 +1613,35 @@
     var kindLabel = kindMeta ? pick(kindMeta.name) : item.kind;
     var verified = item.verified ? '<span class="v" title="Verified publisher">' + icon("check") + '</span>' : "";
 
-    return '<article class="card k-' + esc(item.kind) + '">' +
-      '<div class="cardTop">' +
-        '<span class="icon">' + icon(item.icon || KIND_ICON[item.kind] || "package") + '</span>' +
+    return '<article class="card k-' + esc(item.kind) + '" data-card="' + esc(item.id) + '">' +
+      '<div class="cover">' +
+        '<span class="coverIcon">' + icon(item.icon || KIND_ICON[item.kind] || "package") + '</span>' +
         '<span class="kindBadge">' + esc(kindLabel) + '</span>' +
+        (item.featured ? '<span class="feat">' + esc(t("card.featured")) + '</span>' : '') +
       '</div>' +
-      '<h3><a href="?r=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' + esc(pick(item.name)) + '</a></h3>' +
-      '<p class="summary">' + esc(pick(item.summary)) + '</p>' +
-      '<div class="tagList">' + tags + '</div>' +
-      '<div class="cardFoot">' +
-        '<span class="ver">v' + esc(item.version) + '</span>' +
-        (footStats || '<span class="byline">' + esc(item.publisher.name) + ' ' + verified + '</span>') +
-        '<button type="button" class="instBtn" data-install="' + esc(item.id) + '" aria-label="' + esc(t("card.install") + " " + pick(item.name)) + '">' +
-          icon("download") + esc(t("card.install")) +
-        '</button>' +
+      '<div class="cardBody">' +
+        '<h3><a href="?r=' + encodeURIComponent(item.id) + '" data-item="' + esc(item.id) + '">' + esc(pick(item.name)) + '</a></h3>' +
+        '<p class="summary">' + esc(pick(item.summary)) + '</p>' +
+        '<div class="tagList">' + tags + '</div>' +
+        '<div class="cardFoot">' +
+          '<span class="ver">v' + esc(item.version) + '</span>' +
+          (footStats || '<span class="byline">' + esc(item.publisher.name) + ' ' + verified + '</span>') +
+          '<button type="button" class="instBtn" data-install="' + esc(item.id) + '" aria-label="' + esc(t("card.install") + " " + pick(item.name)) + '">' +
+            icon("download") + esc(t("card.install")) +
+          '</button>' +
+        '</div>' +
       '</div>' +
     '</article>';
   }
 
   /* ----------------------------------------------------------------- detail */
-  function renderItem(){
-    var item = findItem(state.route.id);
-    if(!item){
-      $("#view").innerHTML = '<section class="fatal"><div class="big">' + icon("alert") + '</div>' +
+  function renderItem(item){
+    item = item || findItem(state.route.id);
+    var content = $("#itemContent");
+    if(!item || !content){
+      if(content) content.innerHTML = '<section class="fatal" style="padding:60px 22px"><div class="big">' + icon("alert") + '</div>' +
         '<h1>' + esc(t("detail.notFound")) + '</h1><p>' + esc(t("detail.notFoundSub")) + '</p>' +
-        '<a class="btn primary" href="?" data-route="home">' + icon("arrowLeft") + esc(t("detail.back")) + '</a></section>';
+        '<button type="button" class="btn primary" data-route="home">' + icon("arrowLeft") + esc(t("detail.back")) + '</button></section>';
       return;
     }
     state.currentItem = item;
@@ -1260,27 +1659,29 @@
 
     setMeta(pick(item.name) + " — AssistIO Store", pick(item.summary), urls.permalink);
 
-    $("#view").innerHTML =
-      '<section class="detail wrap">' +
-        '<div class="crumbs"><a href="?" data-route="home">' + icon("arrowLeft") + ' ' + esc(t("detail.back")) + '</a>' +
-          '<span class="sep">/</span><span>' + esc(kindLabel) + '</span><span class="sep">/</span><span>' + esc(pick(item.name)) + '</span></div>' +
+    content.innerHTML =
+      '<section class="detail">' +
+        '<div class="detailTop">' +
+          '<div class="crumbs"><button type="button" class="crumbsBack" data-route="home">' + icon("arrowLeft") + ' ' + esc(t("detail.back")) + '</button>' +
+            '<span class="sep">/</span><span>' + esc(kindLabel) + '</span><span class="sep">/</span><span>' + esc(pick(item.name)) + '</span></div>' +
+          '<header class="detailHead k-' + esc(item.kind) + '">' +
+            '<span class="icon">' + icon(item.icon || KIND_ICON[item.kind] || "package") + '</span>' +
+            '<div>' +
+              '<div class="eyebrow">' + esc(kindLabel) + ' · ' + esc(t("card.by")) + ' ' + esc(item.publisher.name) + ' ' + verified + '</div>' +
+              '<h1 id="itemTitle">' + esc(pick(item.name)) + '</h1>' +
+              '<p class="lead">' + esc(pick(item.summary)) + '</p>' +
+              '<div class="tagList">' + tags + '</div>' +
+            '</div>' +
+          '</header>' +
+          '<div class="factRow">' +
+            '<span><b>v' + esc(item.version) + '</b></span>' +
+            '<span>' + esc(t("detail.updated")) + ' <b>' + esc(fmtDate(item.updatedAt)) + '</b></span>' +
+            '<span>' + esc(t("detail.license")) + ' <b>' + esc(item.license) + '</b></span>' +
+            '<span><b>' + esc(item.publisher.name) + '</b></span>' +
+          '</div>' +
+        '</div>' +
         '<div class="detailGrid">' +
           '<article class="detailMain">' +
-            '<header class="detailHead k-' + esc(item.kind) + '">' +
-              '<span class="icon">' + icon(item.icon || KIND_ICON[item.kind] || "package") + '</span>' +
-              '<div>' +
-                '<div class="eyebrow">' + esc(kindLabel) + ' · ' + esc(t("card.by")) + ' ' + esc(item.publisher.name) + ' ' + verified + '</div>' +
-                '<h1>' + esc(pick(item.name)) + '</h1>' +
-                '<p class="lead">' + esc(pick(item.summary)) + '</p>' +
-                '<div class="tagList">' + tags + '</div>' +
-              '</div>' +
-            '</header>' +
-            '<div class="factRow">' +
-              '<span><b>v' + esc(item.version) + '</b></span>' +
-              '<span>' + esc(t("detail.updated")) + ' <b>' + esc(fmtDate(item.updatedAt)) + '</b></span>' +
-              '<span>' + esc(t("detail.license")) + ' <b>' + esc(item.license) + '</b></span>' +
-              '<span><b>' + esc(item.publisher.name) + '</b></span>' +
-            '</div>' +
             '<div class="prose" id="readmeBody"><div class="skeleton" style="height:130px;min-height:0;border:0"></div></div>' +
             '<section class="block"><h2>' + icon("shield") + esc(t("detail.permissions")) + '</h2><div id="permissionsBlock"><p class="muted">…</p></div></section>' +
             '<section class="block"><h2>' + icon("package") + esc(t("detail.requirements")) + '</h2><div id="requirementsBlock"><p class="muted">…</p></div></section>' +
@@ -1681,6 +2082,16 @@
   }
 
   /* ------------------------------------------------------------------ chrome */
+  function initBackground(){
+    if(!window.matchMedia("(pointer: fine)").matches) return;
+    var spot = document.getElementById("bgSpot");
+    if(!spot) return;
+    window.addEventListener("pointermove", function(e){
+      document.body.classList.add("pointer");
+      spot.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px) translate(-50%,-50%)";
+    }, { passive:true });
+  }
+
   function applyStaticI18n(){
     $$("[data-i18n]").forEach(function(node){
       var key = node.getAttribute("data-i18n");
@@ -1727,28 +2138,24 @@
       return;
     }
 
+    var closeItem = e.target.closest("[data-item-close]");
+    if(closeItem){
+      e.preventDefault();
+      requestCloseItem();
+      return;
+    }
+
     var home = e.target.closest("[data-route='home']");
     if(home){
       e.preventDefault();
-      if(history.state && history.state.store === true){
-        history.back();
-      } else {
-        history.pushState({}, "", location.pathname);
-        readRoute();
-        render();
-        window.scrollTo(0, 0);
-      }
+      requestCloseItem();
       return;
     }
 
     var link = e.target.closest("a[data-item]");
     if(link && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
       e.preventDefault();
-      var id = link.getAttribute("data-item");
-      history.pushState({ store:true }, "", "?r=" + encodeURIComponent(id));
-      readRoute();
-      render();
-      window.scrollTo(0, 0);
+      openItem(link.getAttribute("data-item"));
       return;
     }
 
@@ -1761,6 +2168,7 @@
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape"){
       if(!$("#sheet").hidden){ closeSheet(); return; }
+      if(overlayOpen()){ requestCloseItem(); return; }
       var search = $("#q");
       if(search && document.activeElement === search && search.value){
         search.value = "";
@@ -1783,9 +2191,21 @@
 
   window.addEventListener("popstate", function(){
     if(!state.catalog) return;
-    readRoute();
-    render();
-    window.scrollTo(0, 0);
+    var params = new URLSearchParams(location.search);
+    var id = params.get("r");
+    if(id){
+      var item = findItem(id);
+      if(!item) return;
+      var install = params.get("install") === "1";
+      if(overlayOpen()){
+        state.route = { view:"item", id:item.id, install:install };
+        renderItem(item);
+      } else {
+        openItemOverlay(item, { push:false, install:install });
+      }
+    } else {
+      hideItemOverlay();
+    }
   });
 
   document.addEventListener("visibilitychange", function(){
@@ -1803,6 +2223,7 @@
   });
 
   boot();
+  initBackground();
 })();
 </script>
 </body>
