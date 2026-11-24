@@ -131,19 +131,27 @@
   .lang{ display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--panel); margin-left:8px }
   .lang button{ background:transparent; border:0; cursor:pointer; padding:6px 12px; font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--muted-2); transition:color .15s, background .15s }
   .lang button.on{ color:#04121c; background:linear-gradient(120deg,var(--a1),#c4b5fd) }
-  .navCta{ margin-left:10px; padding:10px 18px }
+  .navCta{ margin-left:0; padding:10px 18px }
+  .navTools{ display:flex; align-items:center; gap:10px; margin-left:10px }
+  .navTools .lang{ margin-left:0 }
   .navLinks a.on{ color:var(--txt); background:var(--panel) }
   .btn.store{ border-color:rgba(52,211,153,.38); background:rgba(52,211,153,.09); color:#d6fff0 }
   .btn.store:hover{ background:rgba(52,211,153,.16); border-color:rgba(52,211,153,.55); box-shadow:0 16px 36px -18px rgba(52,211,153,.55) }
-  .navToggle{ display:none; margin-left:auto; width:42px; height:40px; border-radius:11px; cursor:pointer; background:var(--panel-2); border:1px solid var(--line-2) }
+  .navToggle{ display:none; margin-left:8px; width:42px; height:40px; border-radius:11px; cursor:pointer; background:var(--panel-2); border:1px solid var(--line-2) }
   .scope{ position:absolute; left:0; bottom:-1px; height:2px; width:0; background:linear-gradient(90deg,transparent,var(--a1),var(--a4),transparent); transition:width .1s linear }
   @media (max-width:1080px){
-    .navCta{ display:none }
+    header{ background:rgba(4,6,15,.8); backdrop-filter:blur(14px) saturate(130%); border-bottom:1px solid var(--line) }
     .navToggle{ display:grid; place-items:center }
+    .navTools{ margin-left:auto; gap:8px }
     .navLinks{ display:none; position:absolute; top:72px; left:0; right:0; flex-direction:column; align-items:stretch; background:#070b17; border-bottom:1px solid var(--line); padding:12px 18px 18px; gap:2px; box-shadow:0 30px 50px -24px rgba(0,0,0,.95) }
     .navLinks.open{ display:flex }
     .navLinks a{ padding:13px 12px; font-size:15.5px }
-    .lang{ margin-left:0; margin-top:10px; align-self:flex-start }
+  }
+  @media (max-width:480px){
+    .brand > span:not(.mark){ display:none }
+    .navTools{ gap:6px }
+    .navCta{ padding:9px 11px; font-size:12.5px }
+    .lang button{ padding:6px 9px; font-size:11px }
   }
 
   .hero{ position:relative; padding:clamp(120px,17vh,190px) 0 clamp(60px,9vw,110px) }
@@ -629,21 +637,23 @@
 <header id="header">
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">A</span><span>AssistIO</span></a>
-    <button class="navToggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="a11y.menu">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
     <nav class="navLinks" id="navLinks" aria-label="Primary" data-i18n-aria="a11y.primary">
       <a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a>
       <a href="#product" data-i18n="nav.product">Product</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
       <a href="store.html" data-i18n="nav.store">Store</a>
       <a href="docs.html" data-i18n="nav.docs">Docs</a>
+    </nav>
+    <div class="navTools">
       <div class="lang" role="group" aria-label="Language" data-i18n-aria="a11y.lang">
         <button type="button" data-lang="en" class="on">EN</button>
         <button type="button" data-lang="pt">PT</button>
       </div>
       <a class="btn primary navCta" href="#download" data-i18n="nav.cta">Download</a>
-    </nav>
+    </div>
+    <button class="navToggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="a11y.menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <span class="scope" id="scope" aria-hidden="true"></span>
   </div>
 </header>

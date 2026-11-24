@@ -121,6 +121,7 @@
   .hbtn:hover{transform:translateY(-1px);box-shadow:0 14px 30px -12px rgba(125,211,252,.95)}
   .mobileDocs{display:none;font-size:12.5px;font-weight:600;color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:9px}
   .mobileDocs:hover{color:var(--txt);border-color:var(--line-2)}
+  .navToggle{display:none;width:38px;height:38px;border-radius:10px;cursor:pointer;background:var(--panel-2);border:1px solid var(--line-2);color:var(--txt);flex:none}
 
   /* hero */
   .hero{position:relative;padding-top:calc(var(--header) + 52px);padding-bottom:22px;
@@ -551,7 +552,12 @@
     .hero h1{max-width:18ch}
   }
   @media (max-width:900px){
-    .topNav{display:none}
+    .topNav{display:none;position:absolute;top:var(--header);left:0;right:0;flex-direction:column;align-items:stretch;
+      background:#070b17;border-bottom:1px solid var(--line);padding:10px 18px 16px;gap:2px;z-index:69;
+      box-shadow:0 30px 50px -24px rgba(0,0,0,.95)}
+    .topNav.open{display:flex}
+    .topNav a{padding:12px;font-size:15px}
+    .navToggle{display:grid;place-items:center;margin-left:8px}
     .hRight{margin-left:auto}
     .detailGrid{grid-template-columns:1fr}
     .detailSide{position:static;order:-1}
@@ -584,8 +590,9 @@
     .kindCard{min-height:0}
   }
   @media (max-width:520px){
-    .brand .storeTag{display:none}
+    .brand > span:not(.mark){display:none}
     .hbtn{font-size:11.5px;padding:8px 11px}
+    .navToggle{width:36px;height:36px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
@@ -646,7 +653,7 @@
       <span>AssistIO</span>
       <span class="storeTag" data-i18n="nav.store">Store</span>
     </a>
-    <nav class="topNav" aria-label="Main">
+    <nav class="topNav" id="storeNav" aria-label="Main">
       <a href="./#capabilities" data-i18n="nav.capabilities">Capabilities</a>
       <a href="./#product" data-i18n="nav.product">Product</a>
       <a href="./#privacy" data-i18n="nav.privacy">Privacy</a>
@@ -660,6 +667,9 @@
       </div>
       <a class="hbtn" href="./#download" data-i18n="nav.download">Download</a>
     </div>
+    <button class="navToggle" id="navToggleStore" type="button" aria-label="Menu" aria-expanded="false" aria-controls="storeNav">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </div>
 </header>
 
@@ -2221,6 +2231,27 @@
       render();
     });
   });
+
+  var storeToggle = $("#navToggleStore");
+  var storeNav = $("#storeNav");
+  if(storeToggle && storeNav){
+    function closeStoreNav(){
+      storeNav.classList.remove("open");
+      storeToggle.setAttribute("aria-expanded", "false");
+    }
+    storeToggle.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = storeNav.classList.toggle("open");
+      storeToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    storeNav.addEventListener("click", function(e){
+      if(e.target.closest("a")) closeStoreNav();
+    });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeStoreNav(); });
+    document.addEventListener("click", function(e){
+      if(storeNav.classList.contains("open") && !e.target.closest(".siteHead")) closeStoreNav();
+    });
+  }
 
   boot();
   initBackground();
