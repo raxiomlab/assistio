@@ -48,7 +48,14 @@
     background:linear-gradient(135deg,var(--a1),var(--a2)); color:#04121c; font-weight:850; font-size:15px;
     box-shadow:0 10px 24px -10px rgba(125,211,252,.95) }
   .hTitle{ color:var(--muted); font-size:14px; font-weight:600; margin-left:2px }
-  .hRight{ margin-left:auto; display:flex; align-items:center; gap:10px }
+  .gNav{ display:flex; align-items:center; gap:2px; margin-left:auto }
+  .gNav a{ color:var(--muted); font-size:13.5px; padding:8px 12px; border-radius:9px; transition:color .15s, background .15s }
+  .gNav a:hover{ color:var(--txt); background:var(--panel); text-decoration:none }
+  .gNav a.on{ color:var(--txt); background:var(--panel-2) }
+  .gDownload{ font-size:12.5px; font-weight:700; padding:9px 14px; border-radius:10px; color:#04121c;
+    background:linear-gradient(120deg,var(--a1),#c4b5fd); white-space:nowrap; box-shadow:0 10px 24px -12px rgba(125,211,252,.85); transition:transform .15s var(--ease), box-shadow .15s }
+  .gDownload:hover{ text-decoration:none; transform:translateY(-1px); box-shadow:0 14px 30px -12px rgba(125,211,252,.95) }
+  .hRight{ margin-left:12px; display:flex; align-items:center; gap:10px }
   .lang{ display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--panel) }
   .lang button{ background:transparent; border:0; cursor:pointer; padding:6px 12px; font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--muted-2); transition:color .15s, background .15s }
   .lang button.on{ color:#04121c; background:linear-gradient(120deg,var(--a1),#c4b5fd) }
@@ -114,12 +121,15 @@
     .shell{ grid-template-columns:1fr; gap:0 }
     .menuBtn{ display:grid }
     .hTitle{ display:none }
+    .gNav{ display:none }
+    .hRight{ margin-left:auto }
     nav.side{ position:fixed; top:64px; left:0; bottom:0; width:min(300px,84vw); background:var(--bg-2); border-right:1px solid var(--line); padding:22px 14px 40px; z-index:50; transform:translateX(-100%); transition:transform .28s var(--ease) }
     body.navopen nav.side{ transform:none } body.navopen .scrim{ display:block }
     main{ padding-top:22px }
   }
   @media (max-width:600px){
     .hRight .hBtn{ display:none }
+    .gDownload{ display:none }
     article.prose table{ display:block; overflow-x:auto; white-space:nowrap }
   }
   @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.001ms !important; transition-duration:.001ms !important } }
@@ -131,15 +141,20 @@
     <button class="menuBtn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <a class="brand" href="./"><span class="mark">IO</span><span>AssistIO</span></a>
-    <span class="hTitle">Documentation</span>
+    <a class="brand" href="./"><span class="mark">A</span><span>AssistIO</span></a>
+    <nav class="gNav" aria-label="Main">
+      <a href="./#capabilities" data-chrome="capabilities">Capabilities</a>
+      <a href="./#product" data-chrome="product">Product</a>
+      <a href="./#privacy" data-chrome="privacy">Privacy</a>
+      <a href="store.html" data-chrome="store">Store</a>
+      <a href="docs.html" data-chrome="docs" class="on" aria-current="page">Docs</a>
+    </nav>
     <div class="hRight">
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" class="on">EN</button>
         <button type="button" data-lang="pt">PT</button>
       </div>
-      <a class="hBtn" href="store.html" data-chrome="store">Store</a>
-      <a class="hBtn" href="https://github.com/raxiomlab/assistio/releases" target="_blank" rel="noopener">Releases</a>
+      <a class="gDownload" href="./#download" data-chrome="download">Download</a>
     </div>
   </div>
 </header>
@@ -160,9 +175,14 @@
     <span>© 2026 Rodrigo — RaxiomLab</span>
     <nav>
       <a href="./" data-chrome="home">Home</a>
+      <a href="./#capabilities" data-chrome="capabilities">Capabilities</a>
+      <a href="./#product" data-chrome="product">Product</a>
+      <a href="./#privacy" data-chrome="privacy">Privacy</a>
       <a href="store.html" data-chrome="store">Store</a>
-      <a href="https://github.com/raxiomlab/assistio/releases" target="_blank" rel="noopener" data-chrome="releases">Releases</a>
+      <a href="docs.html">Docs</a>
+      <a href="./#download" data-chrome="download">Download</a>
       <a href="https://github.com/raxiomlab/assistio/blob/main/LICENSE" target="_blank" rel="noopener" data-chrome="license">License</a>
+      <a href="mailto:rodrigoramosrs2@hotmail.com">Contact</a>
     </nav>
   </div>
 </footer>
@@ -175,10 +195,10 @@
 
   // ---- language chrome (labels only; doc bodies render as authored) ----
   var CHROME = {
-    en:{ home:"Home", store:"Store", releases:"Releases", license:"License", toc:"Contents",
+    en:{ home:"Home", capabilities:"Capabilities", product:"Product", privacy:"Privacy", store:"Store", docs:"Docs", download:"Download", releases:"Releases", license:"License", toc:"Contents",
          prev:"Previous", next:"Next", notFound:"Page not found.",
          loadErr:"Could not load this page. It may have been moved." },
-    pt:{ home:"Início", store:"Loja", releases:"Lançamentos", license:"Licença", toc:"Conteúdo",
+    pt:{ home:"Início", capabilities:"Recursos", product:"Produto", privacy:"Privacidade", store:"Loja", docs:"Docs", download:"Baixar", releases:"Lançamentos", license:"Licença", toc:"Conteúdo",
          prev:"Anterior", next:"Próximo", notFound:"Página não encontrada.",
          loadErr:"Não foi possível carregar esta página. Ela pode ter sido movida." }
   };
@@ -352,7 +372,7 @@
 
   // ---- chrome language ----
   function applyChromeLang(){
-    var map = { home:t("home"), store:t("store"), releases:t("releases"), license:t("license") };
+    var map = { home:t("home"), capabilities:t("capabilities"), product:t("product"), privacy:t("privacy"), store:t("store"), docs:t("docs"), download:t("download"), releases:t("releases"), license:t("license") };
     document.querySelectorAll("[data-chrome]").forEach(function(el){
       var k = el.getAttribute("data-chrome"); if(map[k]) el.textContent = map[k];
     });
