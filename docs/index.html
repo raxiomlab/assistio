@@ -635,12 +635,9 @@
     <nav class="navLinks" id="navLinks" aria-label="Primary" data-i18n-aria="a11y.primary">
       <a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a>
       <a href="#product" data-i18n="nav.product">Product</a>
-      <a href="#why" data-i18n="nav.why">Why</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
-      <a href="#start" data-i18n="nav.start">Get started</a>
-      <a href="docs.html" data-i18n="nav.docs">Docs</a>
       <a href="store.html" data-i18n="nav.store">Store</a>
-      <a href="#license" data-i18n="nav.license">License</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a>
       <div class="lang" role="group" aria-label="Language" data-i18n-aria="a11y.lang">
         <button type="button" data-lang="en" class="on">EN</button>
         <button type="button" data-lang="pt">PT</button>
@@ -1175,11 +1172,13 @@
     <span class="footBrand"><span class="mark" style="width:26px;height:26px;font-size:13px" aria-hidden="true">A</span><span>AssistIO</span></span>
     <span data-i18n="foot.rights">(c) 2026 Rodrigo - RaxiomLab. All rights reserved.</span>
     <nav aria-label="Footer" data-i18n-aria="a11y.footer">
+      <a href="#top" data-i18n="nav.home">Home</a>
       <a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+      <a href="#product" data-i18n="nav.product">Product</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
-      <a href="#download" data-i18n="nav.cta">Download</a>
-      <a href="docs.html" data-i18n="nav.docs">Docs</a>
       <a href="store.html" data-i18n="nav.store">Store</a>
+      <a href="docs.html" data-i18n="nav.docs">Docs</a>
+      <a href="#download" data-i18n="nav.cta">Download</a>
       <a href="#license" data-i18n="nav.license">License</a>
       <a href="mailto:rodrigoramosrs2@hotmail.com" data-i18n="foot.contact">Contact</a>
     </nav>
@@ -1275,7 +1274,7 @@
 var I18N = {};
 I18N.en = {
   a11y:{ skip:"Skip to content", menu:"Menu", primary:"Primary", footer:"Footer", lang:"Language", modes:"Modes", demo:"Animated demo: the agent reads a file, asks for approval, shows a diff and answers." },
-  nav:{ capabilities:"Capabilities", product:"Product", why:"Why", privacy:"Privacy", docs:"Docs", store:"Store", start:"Get started", license:"License", cta:"Download" },
+  nav:{ home:"Home", capabilities:"Capabilities", product:"Product", why:"Why", privacy:"Privacy", docs:"Docs", store:"Store", start:"Get started", license:"License", cta:"Download" },
   hero:{
     kicker:"Local-first - runs on your machine",
     title:"Stop prompting.<br>Start <span class='grad'>delegating.</span>",
@@ -1496,7 +1495,7 @@ I18N.en = {
 };
 I18N.pt = {
   a11y:{ skip:"Pular para o conteudo", menu:"Menu", primary:"Principal", footer:"Rodape", lang:"Idioma", modes:"Modos", demo:"Demonstracao animada: o agente le um arquivo, pede aprovacao, mostra o diff e responde." },
-  nav:{ capabilities:"Recursos", product:"Produto", why:"Por que", privacy:"Privacidade", docs:"Documentacao", store:"Loja", start:"Como comecar", license:"Licenca", cta:"Baixar" },
+  nav:{ home:"Início", capabilities:"Recursos", product:"Produto", why:"Por que", privacy:"Privacidade", docs:"Documentacao", store:"Loja", start:"Como comecar", license:"Licenca", cta:"Baixar" },
   hero:{
     kicker:"Local-first - roda na sua maquina",
     title:"Pare de pedir.<br>Comece a <span class='grad'>delegar.</span>",
@@ -1928,7 +1927,7 @@ function buildReveal(){
 }
 
 function initSpy(){
-  var links = [], nodes = document.querySelectorAll('.navLinks a[href^="#"]');
+  var links = [], nodes = document.querySelectorAll('.navLinks a[href^="#"]:not(.navCta)');
   var map = {};
   for (var i = 0; i < nodes.length; i++){
     var id = nodes[i].getAttribute("href").slice(1);
