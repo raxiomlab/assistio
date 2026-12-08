@@ -8,11 +8,11 @@ Everything below is available to every user - there are no paid tiers.
 
 **English**
 
-@video https://github.com/user-attachments/assets/db3f886d-c7db-4b4e-bc46-a5f0dc3e0b5c poster=https://github.com/raxiomlab/assistio/releases/download/v1.0.1/poster-en-play.png
+@video https://github.com/user-attachments/assets/db3f886d-c7db-4b4e-bc46-a5f0dc3e0b5c poster=https://github.com/user-attachments/assets/7798d943-7c3b-493d-8307-bbd8a2ea83ba
 
 **Português**
 
-@video https://github.com/user-attachments/assets/d52fcabe-0177-444c-860a-b751b27b3657 poster=https://github.com/raxiomlab/assistio/releases/download/v1.0.1/poster-pt-play.png
+@video https://github.com/user-attachments/assets/d52fcabe-0177-444c-860a-b751b27b3657 poster=https://github.com/user-attachments/assets/f78b1d2c-0499-44f2-8040-2dbc8e6738a3
 
 ## Run models on your own machine
 
