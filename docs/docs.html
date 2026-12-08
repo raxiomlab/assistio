@@ -320,6 +320,20 @@
     return null;
   }
 
+  function fetchDoc(file, lang){
+    var primary = (lang === "pt" && /\.md$/.test(file)) ? file.replace(/\.md$/, ".pt.md") : file;
+    return fetch(BASE+encodeURIComponent(primary), { cache:"no-cache" }).then(function(r){
+      if(r.ok) return r.text();
+      if(primary !== file){
+        return fetch(BASE+encodeURIComponent(file), { cache:"no-cache" }).then(function(r2){
+          if(!r2.ok) throw new Error(r2.status);
+          return r2.text();
+        });
+      }
+      throw new Error(r.status);
+    });
+  }
+
   function loadDoc(file){
     var art = document.getElementById("article");
     var entry = findEntry(file);
@@ -328,10 +342,7 @@
     markActive(file);
     renderPager(entry ? entry.i : -1);
     document.title = (entry?pick(entry.e.title):"Documentation") + " — AssistIO";
-    fetch(BASE+encodeURIComponent(file), { cache:"no-cache" }).then(function(r){
-      if(!r.ok) throw new Error(r.status);
-      return r.text();
-    }).then(function(md){
+    fetchDoc(file, state.lang).then(function(md){
       var html = mdToHtml(md);
       // first h1 -> drop, we render the title in crumb context; keep body
       art.innerHTML = html;
@@ -358,6 +369,7 @@
 
   // ---- chrome language ----
   function applyChromeLang(){
+    document.documentElement.lang = state.lang;
     var map = { home:t("home"), store:t("store"), releases:t("releases"), license:t("license") };
     document.querySelectorAll("[data-chrome]").forEach(function(el){
       var k = el.getAttribute("data-chrome"); if(map[k]) el.textContent = map[k];
