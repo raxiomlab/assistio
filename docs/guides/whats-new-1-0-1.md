@@ -4,6 +4,16 @@ AssistIO 1.0.1 brings local models, one setup for every provider, safer native a
 smarter approvals, apps you can export, and a more polished desktop and mobile experience.
 Everything below is available to every user - there are no paid tiers.
 
+## Watch the changelog
+
+**English**
+
+@video https://github.com/user-attachments/assets/db3f886d-c7db-4b4e-bc46-a5f0dc3e0b5c poster=https://github.com/raxiomlab/assistio/releases/download/v1.0.1/poster-en-play.png
+
+**Português**
+
+@video https://github.com/user-attachments/assets/d52fcabe-0177-444c-860a-b751b27b3657 poster=https://github.com/raxiomlab/assistio/releases/download/v1.0.1/poster-pt-play.png
+
 ## Run models on your own machine
 
 - **Built-in local inference.** AssistIO can install and run models locally, with llama.cpp as the universal engine, so you can work without sending prompts to a cloud provider.
