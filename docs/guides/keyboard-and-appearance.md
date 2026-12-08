@@ -5,7 +5,7 @@ make it yours.
 
 ## Command palette
 
-Everything important is reachable from the **command palette** — open it and start
+Everything important is reachable from the **command palette** - open it and start
 typing to jump to a conversation, run a task, change a setting or trigger an action.
 It is the fastest way to move once you have a few workspaces going.
 
@@ -26,11 +26,22 @@ The appearance system is comprehensive: themes, VS Code-style theme support, typ
 and layout density. If you like a **dense, compact UI**, you can dial the density in so
 lists and panels use the space tightly rather than padding everything out.
 
+## A cleaner desktop
+
+1.0.1 refreshes the desktop shell:
+
+- **A new bar and menu**, with tabs that stay open.
+- **A grouped sidebar**, and a **server badge** on rows in multi-server setups.
+- **Conversation identity**: set an icon and title color per conversation; both follow you across devices.
+- **HTML previews inside file cards**, opening inline.
+- **File changes grouped by turn**, with tool or script origin.
+- **Alerts** that show in the terminal and escalate to the operating system when the app is not in focus.
+
 ## Custom agents' personalities
 
 Appearance is not only visual. A **custom agent** can carry its own personality and
 instructions, so the assistant's voice is part of "making it yours" too. See
 [Tools, MCP & plugins](tools-and-plugins.md).
 
-> Tip: the whole appearance system is local — changing it does not touch your data or
+> Tip: the whole appearance system is local - changing it does not touch your data or
 > your provider configuration.

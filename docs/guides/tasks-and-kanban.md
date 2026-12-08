@@ -7,7 +7,7 @@ a **board** is how you organize and track many pieces of work. They work togethe
 
 A task is more than a prompt. Each one carries:
 
-- An **objective** — the outcome you want.
+- An **objective** - the outcome you want.
 - **Steps** and **checkpoints** it works through.
 - **Stop conditions** so it knows when it is done (or when to ask).
 
@@ -18,13 +18,15 @@ tokens, time and cost live.
 For larger work, an agent can **delegate to specialized sub-agents** and the agents can
 coordinate with each other to reach a shared outcome.
 
+**Provenance:** when an agent creates a task or a conversation, you can see which agent
+created it. No more guessing where a piece of work came from.
+
 ## Kanban boards
 
 Boards give the work structure:
 
 - Custom **columns**, **WIP limits**, **priorities**, **labels** and **due dates**.
-- A card can be **assigned to an agent**. It then takes over: it uses tools, respects
-  the board's limits, and **comments the outcome on the card itself**.
+- A card can be **assigned to an agent**. It then takes over: it uses tools, respects the board's limits, and **comments the outcome on the card itself**.
 - A completion report is written automatically on the card when the work finishes.
 
 ## GitHub integration
@@ -32,8 +34,7 @@ Boards give the work structure:
 Boards connect to your repositories:
 
 - **Sync issues and pull requests** so the board reflects the real state of the code.
-- Let **CI report back to a card** — a build or test run can update the card it belongs
-  to, so the board stays honest without manual status updates.
+- Let **CI report back to a card** - a build or test run can update the card it belongs to, so the board stays honest without manual status updates.
 
 ## How to use them together
 
