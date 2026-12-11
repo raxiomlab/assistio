@@ -59,18 +59,18 @@ jobs:
           cache: npm
           cache-dependency-path: src/AssistIO.Server/client/package-lock.json
 
-      # Build the bundle ONCE, with its own timeout and visible output, so the
-      # platform publishes only package (SkipBuildFrontend=true). A hung client
-      # build must fail here instead of hiding inside a silent dotnet publish.
-      - name: Frontend bundle
-        timeout-minutes: 25
-        working-directory: src/AssistIO.Server/client
-        env:
-          VITE_POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+      # The client bundle is platform-agnostic and already shipped with this
+      # version. Reuse it verbatim (same assets, same integrity manifest) instead
+      # of rebuilding TS/Vite on a throttled macOS runner: the publishes below
+      # only package (SkipBuildFrontend=true).
+      - name: Fetch prebuilt frontend
         run: |
           set -euo pipefail
-          npm ci --no-audit --no-fund
-          npm run build
+          curl -fL -o "$RUNNER_TEMP/wwwroot.zip" \
+            "https://github.com/raxiomlab/assistio/releases/download/${{ inputs.tag }}/wwwroot-${{ inputs.version }}.zip"
+          rm -rf src/AssistIO.Server/wwwroot
+          unzip -q "$RUNNER_TEMP/wwwroot.zip" -d src/AssistIO.Server
+          test -f src/AssistIO.Server/wwwroot/index.html
 
       - name: Publish macos-x64
         timeout-minutes: 20
