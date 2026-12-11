@@ -1,0 +1,100 @@
+name: macOS build (release)
+
+# macOS artifacts for an EXISTING version of the private source repository.
+#
+# The private repository cannot use GitHub-hosted runners (Actions billing),
+# while this public repository can. This workflow checks the private source at
+# a tag through a READ-ONLY deploy key, builds the canonical electron-builder
+# profiles on a macOS runner and uploads the .dmg/.zip + merged latest-mac.yml
+# to the release that already exists here. No source is published.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Private repository ref (release tag)
+        required: true
+        default: v1.0.2
+      version:
+        description: Product version without the leading v
+        required: true
+        default: 1.0.2
+      tag:
+        description: Existing public release tag to attach the assets to
+        required: true
+        default: v1.0.2
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macos-build-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=5120
+    steps:
+      - name: Checkout private source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: rodrigoramosrs/AssistIO
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOURCE_SSH_KEY }}
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/AssistIO.Server/client/package-lock.json
+
+      - name: Publish macos-x64
+        env:
+          CI: "false"
+          VITE_POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+        run: >-
+          dotnet publish src/AssistIO.Server/AssistIO.Server.csproj
+          -c Release
+          -p:PublishProfile=macos-x64
+          -p:Version=${{ inputs.version }}
+          -p:SkipBuildFrontend=false
+          -p:SkipUserDataWipe=true
+
+      - name: Publish macos-arm64
+        env:
+          CI: "false"
+          VITE_POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+        run: >-
+          dotnet publish src/AssistIO.Server/AssistIO.Server.csproj
+          -c Release
+          -p:PublishProfile=macos-arm64
+          -p:Version=${{ inputs.version }}
+          -p:SkipBuildFrontend=true
+          -p:SkipUserDataWipe=true
+
+      - name: Assemble assets
+        run: |
+          set -euo pipefail
+          X="src/AssistIO.Server/bin/Release/net10.0/osx-x64/publish"
+          A="src/AssistIO.Server/bin/Release/net10.0/osx-arm64/publish"
+          mkdir -p release-assets
+          cp "$X"/AssistIO-*.dmg "$X"/AssistIO-*.zip "$X"/AssistIO-*.zip.blockmap release-assets/
+          cp "$A"/AssistIO-*.dmg "$A"/AssistIO-*.zip "$A"/AssistIO-*.zip.blockmap release-assets/
+          node src/AssistIO.Server/scripts/merge-update-manifests.mjs --kind macos --out release-assets "$X" "$A"
+          cd release-assets
+          shasum -a 256 AssistIO-*.dmg AssistIO-*.zip > SHA256SUMS-macos.txt
+          cat SHA256SUMS-macos.txt
+          ls -la
+
+      - name: Upload to existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.tag }}" release-assets/* --repo raxiomlab/assistio --clobber
