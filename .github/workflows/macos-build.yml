@@ -33,8 +33,11 @@ concurrency:
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 60
     env:
       NODE_OPTIONS: --max-old-space-size=5120
+      # No Apple identity on this runner: do not probe the keychain.
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
     steps:
       - name: Checkout private source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,7 +59,21 @@ jobs:
           cache: npm
           cache-dependency-path: src/AssistIO.Server/client/package-lock.json
 
+      # Build the bundle ONCE, with its own timeout and visible output, so the
+      # platform publishes only package (SkipBuildFrontend=true). A hung client
+      # build must fail here instead of hiding inside a silent dotnet publish.
+      - name: Frontend bundle
+        timeout-minutes: 25
+        working-directory: src/AssistIO.Server/client
+        env:
+          VITE_POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build
+
       - name: Publish macos-x64
+        timeout-minutes: 20
         env:
           CI: "false"
           VITE_POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
@@ -65,10 +82,11 @@ jobs:
           -c Release
           -p:PublishProfile=macos-x64
           -p:Version=${{ inputs.version }}
-          -p:SkipBuildFrontend=false
+          -p:SkipBuildFrontend=true
           -p:SkipUserDataWipe=true
 
       - name: Publish macos-arm64
+        timeout-minutes: 20
         env:
           CI: "false"
           VITE_POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
