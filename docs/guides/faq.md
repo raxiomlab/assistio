@@ -4,9 +4,15 @@ Quick answers to the questions people ask most.
 
 ## Does AssistIO include the AI model?
 
-No. You **bring your own provider** account and key. AssistIO connects to the provider
-you already use — including local providers if you want to run models on your own
-hardware. You pay your provider directly.
+No. You **bring your own provider** account and key, connect a local endpoint, or run a
+model **on your own machine** with the built-in local inference. You pay your provider
+directly when you use one.
+
+## Can it run models locally?
+
+Yes. AssistIO can install a local engine and a curated model, recommend one for your
+hardware, and configure it for you. Local inference keeps your prompts on your machine.
+See [What's new in 1.0.1](whats-new-1-0-1.md).
 
 ## Where is my data stored?
 
@@ -15,7 +21,7 @@ accesses the workspaces you explicitly allow.
 
 ## Is it free?
 
-Yes. AssistIO is **free to use**. It is licensed, not sold — see [License](license.md)
+Yes. AssistIO is **free to use**. It is licensed, not sold - see [License](license.md)
 for the exact terms.
 
 ## What platforms are supported?
@@ -37,18 +43,30 @@ before anything is saved. You can also disable any tool permanently. See
 ## Will it send my secrets to the AI provider?
 
 It is built not to. **Sensitive patterns are redacted automatically** before anything
-is sent, and credentials live in an **encrypted vault** referenced by name only. See
+is sent, and credentials live in an **encrypted vault** referenced by name only. With
+local inference, nothing leaves the machine. See
 [Privacy & security](privacy-and-security.md).
 
 ## Can I extend what it can do?
 
-Yes — connect **MCP servers**, or **create custom plugins** at runtime with no coding.
-See [Tools, MCP & plugins](tools-and-plugins.md).
+Yes - connect **MCP servers**, or **create custom plugins** at runtime with no coding.
+AssistIO also has native actions for Git and GitHub pull requests, allowlisted database
+access and server logs. See [Tools, MCP & plugins](tools-and-plugins.md).
 
 ## Does it remember things between conversations?
 
-Yes — scoped, searchable **memory** and a **knowledge graph**, stored locally. See
+Yes - scoped, searchable **memory** and a **knowledge graph**, stored locally. See
 [Memory & knowledge](memory.md).
+
+## Can I export an app?
+
+Yes. Apps can be exported as a **standalone package** that runs on its own, with a
+verifiable signature - see [What's new in 1.0.1](whats-new-1-0-1.md).
+
+## What happens if the Android app freezes?
+
+The app has a native watchdog and a **safe boot** that recovers it automatically, so you
+do not need to reinstall. See [Desktop, Web & Android](platforms.md).
 
 ## What is this repository for?
 

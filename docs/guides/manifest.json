@@ -1,7 +1,14 @@
 {
   "title": "AssistIO Documentation",
-  "updated": "2026",
+  "updated": "2026-12",
   "sections": [
+    {
+      "id": "news",
+      "title": { "en": "What's new", "pt": "Novidades" },
+      "items": [
+        { "file": "whats-new-1-0-1.md", "title": { "en": "What's new in 1.0.1", "pt": "Novidades da 1.0.1" } }
+      ]
+    },
     {
       "id": "start",
       "title": { "en": "Getting started", "pt": "Começando" },

@@ -24,6 +24,7 @@ real tools, and shows you what changed before it commits anything.
 | Stops when you close the tab | Keeps going in the background |
 | Forgets between conversations | Remembers, with scoped, searchable memory |
 | All-or-nothing actions | Ask-first approvals, per tool |
+| Depends on a cloud model | Connects to your provider or runs models locally |
 
 ## Who it's for
 
@@ -33,9 +34,7 @@ real tools, and shows you what changed before it commits anything.
 
 ## What it is not
 
-- It is **not a model provider.** You bring your own AI provider account and key —
-  AssistIO connects to the provider you already use.
-- It is **not a hosted service.** Your data lives on your machine, not in a cloud
-  you do not control.
+- It is **not a model provider.** You bring your own AI provider account and key, connect a local endpoint, or run a model locally with the built-in inference. AssistIO connects to the provider you already use, or keeps everything on your machine.
+- It is **not a hosted service.** Your data lives on your machine, not in a cloud you do not control.
 
 Ready? Head to [Install & first run](getting-started.md).

@@ -14,16 +14,12 @@ Open the [Store](store.html).
 
 ## Find and filter
 
-- Search matches names, descriptions, tags, publishers and ids, in every published
-  language.
+- Search matches names, descriptions, tags, publishers and ids, in every published language.
 - **Kind tabs** narrow the list to skills, extensions, apps or Forge plugins.
 - **Tags** are multi-select; selecting two shows resources that match either tag.
-- **Verified only** hides community resources whose publisher identity has not
-  been checked.
-- **Sort** by featured, newest or A–Z. "Most installed" appears only when install
-  counters are available.
-- Filters live in the URL (`?q=git&kind=skill`), so a filtered view can be shared
-  or bookmarked.
+- **Verified only** hides community resources whose publisher identity has not been checked.
+- **Sort** by featured, newest or A–Z. "Most installed" appears only when install counters are available.
+- Filters live in the URL (`?q=git&kind=skill`), so a filtered view can be shared or bookmarked.
 
 ## Install
 
@@ -31,8 +27,7 @@ Every resource has a permalink. The install flow is deliberately explicit:
 
 1. You click **Install** (or open an install permalink).
 2. The browser asks the operating system to open AssistIO.
-3. AssistIO downloads the manifest, verifies its SHA-256, and shows the publisher,
-   version, source, permissions and credentials.
+3. AssistIO downloads the manifest, verifies its SHA-256, and shows the publisher, version, source, permissions and credentials.
 4. You confirm. Only then are files written and the capability registered.
 5. You can uninstall it later, and every install is recorded in the audit log.
 
@@ -43,6 +38,13 @@ manually.
 
 > **Verified** means the publisher identity was checked by the maintainers. It is
 > not a security audit. Read the permissions before you confirm.
+
+## Export an app
+
+An internal app can also leave AssistIO. **Export** produces a standalone package that
+runs on its own, carrying the plugin actions the app declares and a verifiable
+signature. The exported package keeps the app's permissions and does not need the full
+AssistIO install to open.
 
 ## Permissions
 
@@ -82,10 +84,8 @@ Resources are public JSON manifests in the repository — not uploads.
 
 1. Create `docs/store/items/<kind>/<slug>/` with `manifest.json` and its assets.
 2. Fill both `en` and `pt` locales when you can.
-3. Run `node tools/store-build.mjs` to validate and regenerate
-   `docs/store/catalog.json`.
-4. Open a pull request. Maintainers review the schema, permissions, hashes,
-   licensing and the accuracy of the description.
+3. Run `node tools/store-build.mjs` to validate and regenerate `docs/store/catalog.json`.
+4. Open a pull request. Maintainers review the schema, permissions, hashes, licensing and the accuracy of the description.
 5. First-party resources can be marked **verified** and **featured**.
 
 The full contract, including the manifest schema, deep-link parameters and the
@@ -97,8 +97,7 @@ security model, is in
 - Secrets, tokens, private keys or internal URLs.
 - Absolute local paths or data from a private repository.
 - Executable code in a skill, extension or Forge plugin. Those are declarative.
-- Remote scripts, trackers or network calls in an app that did not declare
-  `net.read`.
+- Remote scripts, trackers or network calls in an app that did not declare `net.read`.
 - A description that promises more than the resource does.
 
 ## Why this design
@@ -107,8 +106,7 @@ security model, is in
 - **Cacheable:** the catalog is static and works offline.
 - **Verifiable:** every manifest and file has a SHA-256 in the catalog.
 - **Explicit:** nothing installs without a confirmation in the app.
-- **Local-first:** resources are stored on your machine; the catalog is the only
-  thing fetched from the web.
+- **Local-first:** resources are stored on your machine; the catalog is the only thing fetched from the web.
 
 ## Troubleshooting
 
