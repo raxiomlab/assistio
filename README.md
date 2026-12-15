@@ -5,6 +5,8 @@ Chat with agents that read your files, run commands, search the web, manage proj
 
 By **RaxiomLab** · Copyright (c) 2026 Rodrigo — RaxiomLab. All rights reserved.
 
+[![License: Proprietary Free-Use](https://img.shields.io/badge/license-Proprietary%20Free--Use-blue.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/raxiomlab/assistio?label=release)](https://github.com/raxiomlab/assistio/releases/latest) [![Platforms](https://img.shields.io/badge/platforms-Desktop%20%7C%20Web%20%7C%20Android-informational)](#where-you-can-use-it)
+
 ---
 
 ## What is AssistIO?
@@ -100,12 +102,21 @@ the AssistIO application source is not.
 
 ## Getting started
 
-1. **Install** AssistIO on your computer.
+1. **Download** the installer for your platform from [Releases](https://github.com/raxiomlab/assistio/releases/latest):
+   - Windows: `AssistIO-*-windows-x64.exe` (or `windows-arm64.exe`)
+   - macOS: `AssistIO-*-macos-arm64.dmg` (or `macos-x64.dmg`)
+   - Android: `AssistIO-android-release.apk` (pair it with the desktop app by QR code)
 2. **Run the setup assistant** — it walks you through adding your first AI provider (an API key from the provider of your choice).
 3. **Create a workspace** — a folder where the agent is allowed to work.
 4. **Start a conversation** and describe what you want, or create a task for longer work.
 
-> You need your own AI provider account. AssistIO does not include model access — it connects to the provider you choose.
+**Minimal first run.** Open a workspace that contains a `README.md`, start a conversation, and send:
+
+```text
+Read README.md in this workspace and summarize its main sections in five bullets.
+```
+
+AssistIO asks for your approval before file or command actions. You need your own AI provider account; AssistIO does not include model access — it connects to the provider you choose.
 
 ## Who it's for
 
