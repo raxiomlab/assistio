@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AssistIO Browser Relay — Privacy Policy</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(800px 480px at 85% 0%, #0f3b3a 0%, transparent 60%), linear-gradient(145deg, #07111f, #0b1220 60%, #0d1a2e); color: #cbd5e1; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; line-height: 1.65; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 28px 80px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  header img { width: 44px; height: 44px; border-radius: 12px; }
+  .brand { font-size: 15px; font-weight: 650; letter-spacing: .04em; color: #5eead4; text-transform: uppercase; }
+  h1 { margin: 10px 0 4px; font-size: 38px; line-height: 1.15; letter-spacing: -0.03em; color: #f8fafc; }
+  h2 { margin: 34px 0 10px; font-size: 21px; letter-spacing: -0.015em; color: #f1f5f9; }
+  h3 { margin: 20px 0 6px; font-size: 16px; color: #e2e8f0; }
+  p, li { font-size: 15px; }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: #5eead4; }
+  .meta { color: #94a3b8; font-size: 14px; margin: 0; }
+  .card { margin-top: 22px; padding: 18px 20px; border: 1px solid rgba(94,234,212,.22); border-radius: 14px; background: rgba(15,23,42,.65); }
+  .card strong { color: #f1f5f9; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #99f6e4; font-size: 13px; }
+  hr { border: 0; border-top: 1px solid rgba(148,163,184,.18); margin: 46px 0 30px; }
+  footer { margin-top: 44px; color: #94a3b8; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="https://raxiomlab.github.io/assistio/icon-128.png" alt="" onerror="this.style.display='none'"><span class="brand">AssistIO Browser Relay</span></header>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Effective date: December 28, 2026 · Applies to the Chrome/Edge extension <strong>AssistIO Browser Relay</strong> (item ID <code>jgjjpkalmcgfflnpgjibpalhljipdhni</code>).</p>
+
+  <div class="card">
+    <strong>Short version:</strong> the extension runs on your computer and talks only to your own locally running AssistIO host on <code>127.0.0.1</code>. The developer does not receive, store, sell or share your data. There are no analytics, no ads, no cloud relay and no remote code.
+  </div>
+
+  <h2>1. Who we are</h2>
+  <p>AssistIO Browser Relay is published by AssistIO / RaxiomLab ("we", "the developer"). Contact for privacy questions: <a href="mailto:rodrigoramosrs2@hotmail.com">rodrigoramosrs2@hotmail.com</a>.</p>
+
+  <h2>2. What the extension handles, and why</h2>
+  <p>The extension exists for one purpose: to let the AssistIO application running on the same computer drive one browser tab at a time that you explicitly lend to it, using your own signed-in browser session. To do that, it handles the following data <strong>locally on your device</strong>:</p>
+  <h3>2.1 Website content on the tab you lend</h3>
+  <p>When you open the popup and choose "Lend to AssistIO" (or when AssistIO opens a tab for a conversation), the extension attaches the Chrome DevTools Protocol to that single tab so AssistIO can read the page (for example DOM, text, console or network events, screenshots) and perform the actions your conversation requests. Chrome displays its own debugging banner while the tab is being driven. This page content is sent only over loopback to the AssistIO instance running on your computer. It is stored only by that local AssistIO application according to your own settings and is never sent to the developer.</p>
+  <h3>2.2 Tab and browsing information</h3>
+  <p>The extension reads the active tab's id, title and URL to show the lend prompt and pin the lent tab to its origin, and lists tabs only to map an opaque target id back to its tab and to manage tabs that AssistIO opens (including grouping them). Navigation events on the lent tab are used to revoke access as soon as the tab leaves the authorized origin. This information stays in memory in the extension and in <code>chrome.storage.session</code> (opaque ids that are discarded when the browser restarts); it is not collected into a browsing history by the developer and never leaves your computer.</p>
+  <h3>2.3 Downloads you ask AssistIO to save</h3>
+  <p>When a conversation requests a file from the browser, the extension uses the <code>downloads</code> permission to save that file to the location your local AssistIO instructs. Normal user downloads are not intercepted. Files are handled only on your computer.</p>
+  <h3>2.4 Pairing, connection and configuration data</h3>
+  <p>To connect to your local AssistIO host, the extension stores the locally announced relay address (for example <code>ws://127.0.0.1:5000/browser/relay</code>), the pairing token, a local browser identity and your auto-discovery preference in <code>chrome.storage.local</code>. A per-browser-run id lives in <code>chrome.storage.session</code>. Pairing is confirmed by comparing a short code derived from an ECDH key exchange and is proven with HMAC before a token is issued. This data is never synced to other devices. "Disconnect and forget this host" clears the token and browser identity; removing the extension deletes all of its local storage.</p>
+
+  <h2>3. What we do NOT do</h2>
+  <ul>
+    <li>We do not collect, receive, store or share any user data on our servers — the extension has no server and no cloud endpoint other than your own computer.</li>
+    <li>We do not use analytics, telemetry, crash reporting or advertising.</li>
+    <li>We do not sell or rent data, and we do not use data for advertising, profiling, creditworthiness or any purpose unrelated to the extension's single purpose.</li>
+    <li>We do not load remote code, use <code>eval</code>, inject content scripts into pages, or read tabs you did not lend.</li>
+    <li>We do not allow humans to read your data, except where you give explicit consent, where necessary for security, or where required by law.</li>
+  </ul>
+
+  <h2>4. Sharing and disclosure</h2>
+  <p>We do not share data with the developer or any third party. Data is exchanged only between the extension and the AssistIO application running on the same computer over loopback (<code>127.0.0.1</code>). Browser APIs provided by Chrome/Edge are used only to perform the actions you or your AssistIO conversation request. We may disclose information only if required to do so by applicable law, and then only to the extent required.</p>
+
+  <h2>5. Chrome Web Store Limited Use disclosure</h2>
+  <p>The use of information received by AssistIO Browser Relay will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. In particular, user data is used only to provide or improve the extension's single purpose and user-facing features; it is not transferred to others except as necessary for that purpose or as required by law; it is never used for personalized advertising or creditworthiness purposes; and no human reads it except with your consent, for security reasons or as required by law.</p>
+
+  <h2>6. Security</h2>
+  <p>The extension accepts and uses only loopback (<code>127.0.0.1</code>) connections to your local AssistIO host. Pairing uses ECDH P-256 key agreement, HKDF-derived keys and HMAC proof over the local WebSocket, and the pairing code is derived on both sides — nobody types it. The extension requests the minimum permissions needed for these features (debugger, tabs, tabGroups, storage, alarms, downloads, and host permission for <code>http://127.0.0.1/*</code>).</p>
+
+  <h2>7. Retention and deletion</h2>
+  <p>We hold no data about you, so there is nothing for us to retain or delete. On your device: stop sharing a tab at any time with "Stop sharing"; clear connection data with "Disconnect and forget this host"; delete local AssistIO conversation data from the AssistIO app; remove the extension from your browser to erase all of its extension storage.</p>
+
+  <h2>8. Children</h2>
+  <p>The extension is not directed to children under 13 and does not knowingly collect data from them.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be posted at this same URL with a new effective date. Material changes will be reflected in the extension's Chrome Web Store listing.</p>
+
+  <hr>
+
+  <h1 lang="pt-BR">Política de Privacidade</h1>
+  <p class="meta" lang="pt-BR">Data de vigência: 28 de dezembro de 2026 · Aplica-se à extensão Chrome/Edge <strong>AssistIO Browser Relay</strong> (ID <code>jgjjpkalmcgfflnpgjibpalhljipdhni</code>).</p>
+  <div class="card" lang="pt-BR">
+    <strong>Resumo:</strong> a extensão roda no seu computador e fala apenas com o seu próprio AssistIO local em <code>127.0.0.1</code>. O desenvolvedor não recebe, armazena, vende nem compartilha seus dados. Não há analytics, anúncios, relay na nuvem nem código remoto.
+  </div>
+  <h2 lang="pt-BR">1. Quem somos</h2>
+  <p lang="pt-BR">O AssistIO Browser Relay é publicado pela AssistIO / RaxiomLab ("nós", "desenvolvedor"). Contato para privacidade: <a href="mailto:rodrigoramosrs2@hotmail.com">rodrigoramosrs2@hotmail.com</a>.</p>
+  <h2 lang="pt-BR">2. Quais dados a extensão trata e por quê</h2>
+  <p lang="pt-BR">A extensão existe para um único propósito: permitir que o aplicativo AssistIO rodando no mesmo computador dirija uma aba por vez do seu navegador, explicitamente emprestada por você, usando sua própria sessão autenticada. Para isso, ela trata os seguintes dados <strong>localmente no seu dispositivo</strong>:</p>
+  <ul lang="pt-BR">
+    <li><strong>Conteúdo do site na aba emprestada:</strong> ao escolher "Lend to AssistIO" (ou quando o AssistIO abre uma aba para a conversa), a extensão anexa o Chrome DevTools Protocol somente a essa aba para ler a página e executar as ações pedidas pela conversa. O Chrome mostra sua faixa de depuração enquanto a aba é dirigida. O conteúdo vai apenas por loopback para o AssistIO local; é armazenado somente por ele, conforme suas configurações, e nunca é enviado ao desenvolvedor.</li>
+    <li><strong>Informações de abas e navegação:</strong> id, título e URL da aba ativa (para exibir o convite de empréstimo e fixar a origem), lista de abas (apenas para mapear um id opaco de volta à aba e gerenciar abas abertas pelo AssistIO, inclusive em grupo) e navegação da aba emprestada (para revogar o acesso ao sair da origem autorizada). Ficam em memória e em <code>chrome.storage.session</code> (ids opacos descartados ao reiniciar o navegador); não formam histórico coletado pelo desenvolvedor e nunca saem do computador.</li>
+    <li><strong>Downloads pedidos pelo AssistIO:</strong> a permissão <code>downloads</code> salva o arquivo no destino indicado pelo seu AssistIO local; downloads normais do usuário não são interceptados.</li>
+    <li><strong>Pareamento, conexão e configuração:</strong> endereço local do relay (<code>ws://127.0.0.1:...</code>), token de pareamento, identidade local do navegador e preferência de descoberta automática em <code>chrome.storage.local</code>; id por execução do navegador em <code>chrome.storage.session</code>. Pareamento confirmado por comparação de código derivado de ECDH + prova HMAC. Nada é sincronizado entre dispositivos. "Disconnect and forget this host" apaga token/identidade; remover a extensão apaga todo o armazenamento local.</li>
+  </ul>
+  <h2 lang="pt-BR">3. O que NÃO fazemos</h2>
+  <ul lang="pt-BR">
+    <li>Não coletamos, recebemos, armazenamos nem compartilhamos dados em servidores nossos.</li>
+    <li>Não usamos analytics, telemetria, relatórios de falha nem publicidade.</li>
+    <li>Não vendemos nem alugamos dados e não os usamos para anúncios, perfilamento, crédito ou finalidade alheia ao propósito único.</li>
+    <li>Não carregamos código remoto, não usamos <code>eval</code>, não injetamos content scripts nem lemos abas não emprestadas.</li>
+    <li>Não permitimos leitura humana dos dados, exceto com consentimento, por segurança ou exigência legal.</li>
+  </ul>
+  <h2 lang="pt-BR">4. Compartilhamento e divulgação</h2>
+  <p lang="pt-BR">Não compartilhamos dados com o desenvolvedor nem com terceiros. Os dados circulam apenas entre a extensão e o AssistIO no mesmo computador, por loopback (<code>127.0.0.1</code>). APIs do navegador são usadas só para executar as ações pedidas por você ou pela sua conversa. Divulgação só ocorre se exigido por lei, no limite necessário.</p>
+  <h2 lang="pt-BR">5. Limited Use da Chrome Web Store</h2>
+  <p lang="pt-BR">O uso de informações recebidas pelo AssistIO Browser Relay segue a User Data Policy da Chrome Web Store, incluindo os requisitos de Limited Use: uso apenas para o propósito único e recursos visíveis ao usuário; sem transferência a terceiros exceto quando necessário para esse propósito ou por lei; nunca para anúncios personalizados ou crédito; sem leitura humana exceto com consentimento, por segurança ou por lei.</p>
+  <h2 lang="pt-BR">6. Segurança</h2>
+  <p lang="pt-BR">A extensão conecta apenas por loopback (<code>127.0.0.1</code>) ao AssistIO local. O pareamento usa ECDH P-256, HKDF e prova HMAC sobre WebSocket local, com código derivado dos dois lados — ninguém digita. Permissões mínimas: debugger, tabs, tabGroups, storage, alarms, downloads e host permission para <code>http://127.0.0.1/*</code>.</p>
+  <h2 lang="pt-BR">7. Retenção e exclusão</h2>
+  <p lang="pt-BR">Não guardamos dados sobre você. No seu dispositivo: "Stop sharing" encerra o compartilhamento; "Disconnect and forget this host" limpa a conexão; dados de conversa do AssistIO são apagados no próprio app; remover a extensão apaga todo o armazenamento dela.</p>
+  <h2 lang="pt-BR">8. Crianças</h2>
+  <p lang="pt-BR">A extensão não é destinada a crianças menores de 13 anos e não coleta dados delas intencionalmente.</p>
+  <h2 lang="pt-BR">9. Mudanças nesta política</h2>
+  <p lang="pt-BR">Alterações serão publicadas nesta mesma URL com nova data de vigência e refletidas na listagem da Chrome Web Store.</p>
+
+  <footer>AssistIO Browser Relay · <a href="https://raxiomlab.github.io/assistio/">raxiomlab.github.io/assistio</a> · <a href="mailto:rodrigoramosrs2@hotmail.com">rodrigoramosrs2@hotmail.com</a></footer>
+</main>
+</body>
+</html>
